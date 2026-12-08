@@ -1,0 +1,46 @@
+id: test-bench
+name: Generic Test Bench
+description: Demonstrates periodic, random, constant and counter behaviour without a custom SVG.
+interval: 0.1
+seed: 123
+controls:
+  enabled:
+    label: Counter enabled
+    dtype: bool
+    initial: true
+measurements:
+  reference:
+    label: Reference voltage
+    dtype: float
+    unit: V
+    initial: 5.0
+    interval: 1.0
+    behaviour: {kind: constant, value: 5.0}
+  wave:
+    label: Periodic signal
+    dtype: float
+    unit: V
+    initial: 5.0
+    interval: 0.2
+    behaviour: {kind: periodic, value: 5.0, amplitude: 2.0, period: 10.0}
+  noise:
+    label: Random signal
+    dtype: float
+    unit: V
+    initial: 1.0
+    interval: 0.5
+    behaviour: {kind: random, value: 1.0, amplitude: 0.1, noise: 0.01}
+  count:
+    label: Count
+    dtype: int
+    initial: 0
+    interval: 1.0
+    behaviour: {kind: counter, rate: 1.0, when: {enabled: true}}
+modbus:
+  mappings:
+    - {measurement: reference, table: input, address: 0, encoding: float32, scale: 1.0, word_order: big}
+    - {measurement: wave, table: input, address: 2, encoding: float32, scale: 1.0, word_order: little}
+    - {measurement: noise, table: input, address: 4, encoding: uint16, scale: 0.001, word_order: big}
+    - {measurement: count, table: input, address: 5, encoding: uint32, scale: 1.0, word_order: big}
+visualisation:
+  charts: [wave, noise]
