@@ -7,7 +7,9 @@ source .venv/bin/activate
 python scripts/read_modbus.py --host 127.0.0.1 --port 5020 --unit 1
 ```
 
-The script uses the library client and standard `struct` decoding. It does not import server-side encoders or state. It reads FC04 supply temperature at zero-based address 0 (two registers), FC03 setpoint at address 0 (two registers), and FC02 equipment state bits at addresses 0–1.
+The script uses the library client and standard `struct` decoding. It does not import server-side encoders or state. It loads all mapped measurements from the simulation YAML and groups contiguous FC04, FC03 and FC02 reads. The default chiller uses one input-register read at addresses 0–15, one holding-register read at addresses 0–1, and one discrete-input read at addresses 0–1. Units and raw values accompany each decoded value. Use `--simulation` to select another definition; connection arguments override its endpoint settings.
+
+For continuous acquisition, run `python scripts/monitor_modbus.py --interval 1.0` or add `--raw` for raw values. The monitor reuses the reader functions, retains successful TCP connections, reports errors to stderr and reconnects after failures. UTC timestamps identify completed acquisitions. Ctrl+C closes the connection and exits.
 
 For Nexus N3 Core or any other acquisition application, configure a Modbus TCP device with host `127.0.0.1` (or the explicitly bound private development address), TCP port `5020`, unit `1`, and the mappings in [the register map](modbus-register-map.md). Select IEEE754 float32, high word first and big-endian bytes. Use FC04 for measurement input registers, FC03 for setpoint, FC02 for states. Client applications running in other containers must use reachable container/network addresses rather than their own loopback.
 

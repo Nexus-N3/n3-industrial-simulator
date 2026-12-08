@@ -23,6 +23,56 @@ pytest -q
 python scripts/read_modbus.py --host 127.0.0.1 --port 5020 --unit 1
 ```
 
+## External Modbus client utilities
+
+Both utilities read measurement metadata and mappings from the simulation YAML and
+communicate only through Modbus TCP. They do not use simulator runtime state or the
+web API. Start the simulator first, then run either utility in another terminal
+with the virtual environment activated.
+
+Read all mapped measurements once (including units and raw registers/bits):
+
+```bash
+python scripts/read_modbus.py
+python scripts/read_modbus.py --simulation simulations/test-bench/simulation.yaml --host 127.0.0.1 --port 5020 --unit 1
+```
+
+Continuously monitor using one persistent connection:
+
+```bash
+python scripts/monitor_modbus.py
+python scripts/monitor_modbus.py --interval 0.2 --raw
+python scripts/monitor_modbus.py --simulation simulations/chiller/simulation.yaml --host 127.0.0.1 --port 5021 --unit 1 --interval 1.0
+```
+
+Select the YAML used by the running simulator; `--simulation` does not change
+the server configuration. Both default to the bundled chiller YAML, with host,
+port and unit ID taken from that file unless overridden. The monitor defaults to a 1-second polling interval,
+prints acquisition-completion timestamps in UTC and decoded values with units,
+and includes original wire-order raw values with `--raw`. Connection/acquisition
+errors go to stderr; a failed acquisition closes the connection and retries after
+the polling interval. Successful polls retain the connection. Press Ctrl+C to
+close it and exit. Slow acquisitions skip deadlines instead of catching up in
+bursts; the connection timeout is 3 seconds per request.
+
+The reader exposes `load_configuration(path)`, `read_measurements(client, config,
+unit=None)` and `decode_measurement(raw, mapping)` for reuse with an existing
+connected synchronous PyModbus client. `read_measurements` returns a list of
+`MeasurementReading` records in YAML mapping order, including measurement name,
+label, declared data type, decoded value, unit, raw values, table, address and
+encoding. A measurement mapped more than once produces one record per mapping;
+unmapped measurements cannot be acquired through Modbus. A failed/short response
+raises `AcquisitionError` rather than returning a partial acquisition.
+
+Reads group adjacent mappings within each table without crossing unmapped gaps
+or splitting multi-register values, respecting protocol request limits. Decoding
+covers discrete booleans, uint16, int16, uint32 and float32, scale factors and
+high/low word order. Scaling preserves fractional engineering values even for
+integer register encodings. Each request observes a consistent value snapshot;
+separate requests can observe different revisions. Polling faster than a
+measurement's update rate repeats values; slower polling skips intermediate
+samples. Neither utility changes the simulation's update frequency.
+
 ## Run in Docker
 
 ```bash
