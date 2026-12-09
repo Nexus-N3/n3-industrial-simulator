@@ -23,6 +23,59 @@ pytest -q
 python scripts/read_modbus.py --host 127.0.0.1 --port 5020 --unit 1
 ```
 
+## Select and manage simulations
+
+The web selector lists the existing chiller and generic test bench. Choose a
+simulation and click **Load simulation** to switch without restarting the web
+application. Only one simulation is active. Its measurements, controls, schematic,
+charts and register map replace the previous presentation. Equipment start/stop
+controls change simulated operation; the lifecycle buttons control execution.
+
+- **Pause** freezes time/measurements while keeping Modbus connections open.
+- **Stop** releases the runner, listener and client connections, retaining state.
+- **Start** resumes a paused/stopped simulation and recreates its interface if enabled.
+- **Reset** restores initial values, controls, time and random seed, then resumes.
+  It preserves an intentionally disabled Modbus interface.
+
+Switching starts the selected simulation from its initial state and disconnects
+old Modbus clients. Selecting the active unchanged definition does nothing.
+Validation errors leave the old simulation intact; activation failures attempt
+to restore its state and prior lifecycle. Failed/uncertain cleanup is shown
+explicitly: use **Stop** to retry cleanup before selecting again. Engine failures
+close the interface and leave diagnostic last values, with the web catalogue
+available for recovery.
+
+`SIMULATION_ROOT` defaults to `./simulations`. Entry files must be named
+`simulation.yaml`; selection uses their YAML `id`. Invalid or duplicate identities
+are shown as unavailable. **Refresh catalogue** rescans files without changing the
+active simulation. Selecting a definition revalidates it and explicitly loads
+any changed content; there are no watchers or automatic hot reload. The startup
+`SIMULATION_PATH` and Modbus host/port/unit environment overrides still work.
+See [lifecycle and API details](docs/development.md).
+
+## Composed installations and industrial interfaces
+
+The default is **Chiller — PLC / Modbus TCP** (`chiller-modbus`). The catalogue also
+provides `chiller-opcua`, `chiller-hybrid`, `test-bench`, and the retained
+`water-chiller-01` v1 compatibility fixture. All chiller installations share one
+equipment model and the existing schematic. Primary ports are web **8000**, PLC
+Modbus TCP **5020**, independent power-meter TCP **5021**, and OPC UA **4840**.
+Only interfaces in the selected installation are started.
+
+The hybrid has PLC unit 1 and a temperature probe at unit 11 on port 5020, a power
+meter at unit 2 on port 5021, and RTU temperature/pressure/flow instruments at
+addresses 11/12/13. Its RTU interface starts disabled until a serial pair is supplied.
+Each interface has an independent web toggle. Failed interfaces are shown as
+degraded; equipment and unaffected interfaces continue running. Every interface
+configured enabled must start for a new selection to succeed.
+
+[Version 2 YAML](docs/configuration-v2.md) uses direct model/device/mapping/presentation
+references, explicit aliases, validated source bindings and independent instrument
+sampling. Unversioned configurations and the legacy chiller map remain supported.
+Local network binds default to loopback; Docker explicitly overrides bind addresses
+only with `INTERFACE_BIND_HOST=0.0.0.0` and publishes host ports on loopback.
+Ambiguous global Modbus port/unit overrides are rejected for multi-interface installs.
+
 ## External Modbus client utilities
 
 Both utilities read measurement metadata and mappings from the simulation YAML and
@@ -73,6 +126,35 @@ separate requests can observe different revisions. Polling faster than a
 measurement's update rate repeats values; slower polling skips intermediate
 samples. Neither utility changes the simulation's update frequency.
 
+## OPC UA and RTU clients
+
+After selecting `chiller-opcua`:
+
+```bash
+python scripts/read_opcua.py
+python scripts/monitor_opcua.py --interval 0.2
+```
+
+For the hybrid's independent network power meter:
+
+```bash
+python scripts/read_modbus.py --simulation simulations/installations/chiller-hybrid/simulation.yaml --interface power_tcp --device power_meter
+python scripts/monitor_modbus.py --simulation simulations/installations/chiller-hybrid/simulation.yaml --interface plc_tcp --device supply_probe --interval 0.2 --raw
+```
+
+For RTU, run `python scripts/virtual_serial.py` in another terminal, select the
+hybrid and enable `instruments_rtu`, then:
+
+```bash
+python scripts/read_modbus.py --simulation simulations/installations/chiller-hybrid/simulation.yaml --interface instruments_rtu --device supply_probe --serial /tmp/n3-rtu-client
+```
+
+See [OPC UA](docs/opcua.md), [virtual serial/RTU](docs/serial.md) and
+[complete interface maps](docs/interface-maps.md). The utilities use real external
+protocol connections and share acquisition logic, not server encoders or runtime
+state. Ambiguous interface/device choices require explicit arguments. Ctrl+C
+terminates monitors and releases their connections.
+
 ## Run in Docker
 
 ```bash
@@ -81,7 +163,7 @@ docker compose logs -f
 docker compose down
 ```
 
-Compose publishes both ports on loopback and mounts `./simulations` read-only. Host ports can be changed with `WEB_PORT=8001 MODBUS_PORT=5021 docker compose up --build -d`.
+Compose publishes web, both TCP listeners and OPC UA on loopback and mounts `./simulations` read-only. Host ports can be changed with `WEB_PORT=8001 MODBUS_PORT=5021 docker compose up --build -d`.
 
 ## Documentation
 
@@ -95,5 +177,11 @@ Compose publishes both ports on loopback and mounts `./simulations` read-only. H
 - [Independent client testing](docs/client-testing.md)
 - [Implementation report and review limitations](docs/implementation-report.md)
 - [Dependency licences](docs/dependencies.md)
+- [Version 2 configuration](docs/configuration-v2.md)
+- [Supplied interface maps](docs/interface-maps.md)
+- [OPC UA](docs/opcua.md)
+- [RTU and virtual serial](docs/serial.md)
+- [Consolidated implementation report](docs/reviews/2026-12-08-multi-simulation-protocol-expansion-implementation-report.md)
+- [Stage 1 implementation report](docs/reviews/2026-12-08-stage-01-simulation-selection-implementation-report.md)
 
-The backend auto-starts the simulation. Pause freezes simulated time and all scheduled measurements; equipment controls remain available. Reset restores initial controls, measurements, elapsed time and random seed, and resumes execution. The Modbus interface can be disabled independently for connection recovery tests.
+The backend auto-starts the selected startup simulation and continues without a browser. Pause freezes simulated time and all scheduled measurements; equipment controls remain available. Reset restores initial controls, measurements, elapsed time and random seed, and resumes execution. The Modbus interface can be disabled independently for connection recovery tests.

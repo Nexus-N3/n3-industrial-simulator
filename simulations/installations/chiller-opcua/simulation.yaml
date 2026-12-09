@@ -1,0 +1,20 @@
+schema_version: 2
+kind: installation
+id: chiller-opcua
+name: Chiller — PLC / OPC UA
+description: Representative development chiller. Values are illustrative, not validated
+  engineering measurements.
+model: ../../models/chiller/model.yaml
+presentation: ../../models/chiller/presentation.yaml
+devices:
+  plc:
+    definition: ../../devices/chiller-plc.yaml
+interfaces:
+  plc_ua:
+    type: opcua
+    host: 127.0.0.1
+    port: 4840
+    namespace_uri: urn:nexus-n3:chiller
+    devices:
+    - device: plc
+      mappings: ../../mappings/chiller-opcua.yaml

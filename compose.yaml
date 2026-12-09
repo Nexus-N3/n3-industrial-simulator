@@ -5,10 +5,12 @@ services:
     ports:
       - "127.0.0.1:${WEB_PORT:-8000}:8000"
       - "127.0.0.1:${MODBUS_PORT:-5020}:5020"
+      - "127.0.0.1:${POWER_PORT:-5021}:5021"
+      - "127.0.0.1:${OPCUA_PORT:-4840}:4840"
     environment:
-      SIMULATION_PATH: /app/simulations/chiller/simulation.yaml
+      SIMULATION_PATH: /app/simulations/installations/chiller-modbus/simulation.yaml
       WEB_HOST: 0.0.0.0
-      MODBUS_HOST: 0.0.0.0
+      INTERFACE_BIND_HOST: 0.0.0.0
     volumes:
       - ./simulations:/app/simulations:ro
     restart: unless-stopped

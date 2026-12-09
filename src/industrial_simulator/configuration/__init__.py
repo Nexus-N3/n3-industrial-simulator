@@ -5,6 +5,7 @@ import math
 import struct
 import xml.etree.ElementTree as ET
 import yaml
+from industrial_simulator.configuration.yaml_io import read_yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Scalar = bool | int | float
@@ -147,13 +148,7 @@ class Simulation(Model):
                 raise ValueError("discrete inputs require bool encoding; registers require numeric encoding")
             if m.address + m.width > 65536:
                 raise ValueError("register range exceeds 65535")
-            initial = self.measurements[m.measurement].initial
-            if m.encoding != 'bool':
-                raw = initial / m.scale
-                try:
-                    struct.pack({'uint16': '>H', 'int16': '>h', 'uint32': '>I', 'float32': '>f'}[m.encoding], raw if m.encoding == 'float32' else round(raw))
-                except (OverflowError, struct.error) as exc:
-                    raise ValueError(f"{m.measurement}: initial value exceeds encoding") from exc
+            validate_encoding(self.measurements[m.measurement].initial, m)
             for a in range(m.address, m.address+m.width):
                 key = (m.table, a)
                 if key in used: raise ValueError(f"overlapping register {key}")
@@ -163,6 +158,16 @@ class Simulation(Model):
         if set(self.visualisation.charts) - set(self.measurements):
             raise ValueError("unknown chart measurement")
         return self
+
+def validate_encoding(value, mapping):
+    if mapping.encoding != 'bool':
+        try:
+            raw = value / mapping.scale
+            struct.pack({'uint16': '>H', 'int16': '>h', 'uint32': '>I', 'float32': '>f'}[mapping.encoding],
+                        raw if mapping.encoding == 'float32' else round(raw))
+        except (OverflowError, struct.error, ValueError) as exc:
+            raise ValueError(f'{mapping.measurement}: initial value exceeds encoding') from exc
+
 
 def check_value(value, dtype, minimum=None, maximum=None):
     if dtype == "bool":
@@ -178,7 +183,7 @@ def check_value(value, dtype, minimum=None, maximum=None):
 def load(path: str | Path) -> Simulation:
     path = Path(path)
     try:
-        config = Simulation.model_validate(yaml.safe_load(path.read_text()))
+        config = Simulation.model_validate(read_yaml(path))
         if config.visualisation.svg:
             asset = (path.parent / config.visualisation.svg).resolve()
             if not asset.is_relative_to(path.parent.resolve()):

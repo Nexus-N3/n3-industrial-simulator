@@ -1,0 +1,199 @@
+schema_version: 2
+kind: equipment
+interval: 0.1
+seed: 42
+controls:
+  enabled:
+    label: Chiller enabled
+    dtype: bool
+    initial: true
+  compressor_enabled:
+    label: Compressor enabled
+    dtype: bool
+    initial: true
+  pump_enabled:
+    label: Pump enabled
+    dtype: bool
+    initial: true
+  setpoint:
+    label: Temperature setpoint
+    dtype: float
+    initial: 7.0
+    minimum: 3
+    maximum: 20
+  fault:
+    label: Simulated fault code
+    dtype: int
+    initial: 0
+    minimum: 0
+    maximum: 999
+signals:
+  fault_code:
+    label: Equipment fault code
+    dtype: int
+    unit: ''
+    initial: 0
+    interval: null
+    behaviour:
+      kind: state
+      value:
+        ref: fault
+  pump_running:
+    label: Pump running
+    dtype: bool
+    unit: ''
+    initial: true
+    interval: null
+    behaviour:
+      kind: state
+      value: false
+      rules:
+      - when:
+          enabled: true
+          pump_enabled: true
+          fault_code: 0
+        value: true
+  compressor_running:
+    label: Compressor running
+    dtype: bool
+    unit: ''
+    initial: true
+    interval: null
+    behaviour:
+      kind: state
+      value: false
+      rules:
+      - when:
+          enabled: true
+          compressor_enabled: true
+          pump_running: true
+          fault_code: 0
+        value: true
+  temperature_setpoint:
+    label: Temperature setpoint
+    dtype: float
+    unit: °C
+    initial: 7.0
+    interval: null
+    behaviour:
+      kind: constant
+      value:
+        ref: setpoint
+  supply_temperature:
+    label: Supply water temperature
+    dtype: float
+    unit: °C
+    initial: 12.0
+    interval: 1.0
+    behaviour:
+      kind: transition
+      value: 24
+      tau: 35
+      noise: 0.015
+      rules:
+      - when:
+          compressor_running: true
+        value:
+          ref: temperature_setpoint
+  return_temperature:
+    label: Return water temperature
+    dtype: float
+    unit: °C
+    initial: 15.0
+    interval: 1.0
+    behaviour:
+      kind: transition
+      value: 25
+      tau: 45
+      noise: 0.02
+      rules:
+      - when:
+          compressor_running: true
+        value: 12
+  flow_rate:
+    minimum: 0.0
+    label: Water flow rate
+    dtype: float
+    unit: m³/h
+    initial: 18.0
+    interval: 0.2
+    behaviour:
+      kind: transition
+      value: 0
+      tau: 2
+      rules:
+      - when:
+          pump_running: true
+        value: 18
+      noise: 0.01
+  inlet_pressure:
+    label: Inlet pressure
+    dtype: float
+    unit: bar
+    initial: 2.1
+    interval: 1.0
+    behaviour:
+      kind: transition
+      value: 1
+      tau: 3
+      rules:
+      - when:
+          pump_running: true
+        value: 2.1
+      noise: 0.005
+  outlet_pressure:
+    label: Outlet pressure
+    dtype: float
+    unit: bar
+    initial: 3.2
+    interval: 1.0
+    behaviour:
+      kind: transition
+      value: 1
+      tau: 3
+      rules:
+      - when:
+          pump_running: true
+        value: 3.2
+      noise: 0.005
+  electrical_power:
+    label: Electrical power
+    dtype: float
+    unit: kW
+    initial: 9.2
+    interval: 1.0
+    behaviour:
+      kind: state
+      value: 0.05
+      rules:
+      - when:
+          compressor_running: true
+        value: 9.2
+      - when:
+          pump_running: true
+        value: 1.2
+      noise: 0.02
+  compressor_speed:
+    label: Compressor speed
+    dtype: int
+    unit: rpm
+    initial: 2900
+    interval: 1.0
+    behaviour:
+      kind: state
+      value: 0
+      rules:
+      - when:
+          compressor_running: true
+        value: 2900
+  operating_hours:
+    label: Operating hours
+    dtype: float
+    unit: h
+    initial: 0.0
+    interval: 1.0
+    behaviour:
+      kind: counter
+      rate: 0.0002777777777777778
+      when:
+        compressor_running: true

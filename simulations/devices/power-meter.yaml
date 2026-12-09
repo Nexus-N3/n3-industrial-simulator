@@ -1,0 +1,16 @@
+schema_version: 2
+kind: device
+name: Electrical power meter
+inputs:
+  process:
+    dtype: float
+    unit: kW
+measurements:
+  power:
+    label: Electrical power meter
+    source: process
+    dtype: float
+    unit: kW
+    interval: 0.5
+    noise: 0.01
+    minimum: 0.0

@@ -1,15 +1,63 @@
 # Architecture
 
-`configuration` loads YAML with `safe_load` and strict Pydantic models, rejects unknown fields, resolves reference validity and checks register ranges/overlaps. Configuration contains all chiller-specific relationships, protocol mappings and SVG bindings.
+The existing `SimulationManager` remains the only application-level lifecycle
+manager. One installation is active at a time; it owns one equipment/instrument
+engine and a dictionary of named protocol interfaces. There is one process and
+one asyncio event loop, with no broker, database or service container.
 
-`behaviours` contains six pure numerical behaviours. `engine` owns controls, values, simulated time, independent measurement deadlines and a seeded random generator. It imports neither web nor protocol code. It can be exercised synchronously with `advance(dt)` or run continuously as an asyncio task.
+`configuration` retains strict v1 models and adds safe duplicate-key YAML loading,
+v2 document types and a static resolver. It loads direct equipment, device,
+mapping and presentation references under a trusted root, validates types,
+bindings, scoped addresses/NodeIds and endpoint collisions, then captures resolved
+configuration and SVG bytes. Static helpers import no runtime/protocol server code,
+so independent external acquisition utilities can use them.
 
-The single event loop replaces the values dictionary after a complete tick. No mutation of published dictionaries and no awaits occur during evaluation or register encoding. Readers see a complete revision; an individual multi-register Modbus read encodes one captured revision. Different requests may observe different revisions. Controls validate their entire change set before applying it.
+`engine.Engine` remains the original numerical engine. `InstrumentEngine` layers
+instrument sampling over its unchanged controls/behaviours/deadlines/RNG. Explicit
+aliases reference model values without extra work/noise. Independently sampled
+devices use their own clocks and deterministic random streams. A synchronous tick
+advances model state, samples due instruments and publishes readable values, times
+and revisions without awaits. UI snapshots copy those values; protocol reads do
+not create new samples. Interface disable does not stop any sampling.
 
-`protocols/modbus` adapts the authoritative state to PyModbus device-context methods. PyModbus owns framing, TCP sessions, request processing and concurrent connections. FC02/03/04 read live state, including partial-register requests; unmapped gaps return exception 02. Every external write is rejected with exception 01, including read/write multiple registers. There is no separate protocol value cache to become stale.
+`ActiveRuntime` owns its engine task and concrete adapters. Adapters share only
+`start`, `stop`, `status` and desired/readiness/error conventions. A small explicit
+constructor branch chooses the three implemented protocols; there is no dynamic
+plugin system. Adapters receive their own interface/device maps and authoritative
+value/snapshot callbacks rather than inspecting unrelated engine configuration.
+The legacy `ModbusInterface(engine)` constructor remains as a compatibility adapter.
 
-`web` owns FastAPI lifecycle, API controls, static frontend and WebSockets. The browser receives latest snapshots at up to 5 Hz. Chart history has a 300-point limit per configured chart. Browser disconnects do not affect simulation. SVG bindings control text and active/fault CSS classes without equipment-specific JavaScript.
+- Modbus TCP and RTU share the existing register encoder/read-only context and
+  PyModbus 3.11.4. One context per addressed device, one server per TCP listener or
+  serial endpoint. Each request captures one value view and encodes synchronously.
+- OPC UA uses asyncua 1.1.8 with an in-memory server, stable namespace URI/string
+  NodeIds, read-only typed variables/units and publication of actual backend sample
+  revisions. Its publisher can lag backend publication; no simultaneous atomic
+  publication across protocols is claimed.
+- Interfaces own their server/socket/serial resources and worker tasks. Listener,
+  serial or publisher failure closes only that interface and reports degraded
+  operation. Engine failure freezes diagnostic state and closes all interfaces.
 
-Run exactly one worker per simulator. Multiple workers would create separate simulation states and contend for the same Modbus port. A future protocol adapter should read the engine snapshot and own its lifecycle; no future protocol abstraction is implemented now.
+Selection retains Stage 1's prepare-before-interruption, readiness gating,
+serialised/shielded transition ownership and rollback. Every configured-enabled
+interface must start; later startup failure unwinds earlier interfaces in reverse
+order. Restoration reuses retained engine/RNG/deadline state and desired enable
+flags. Cleanup exceptions retain ownership and block unsafe activation; stop
+retries cleanup. Observers/HTTP request cancellation do not abandon the operation.
+A disabled interface has valid static configuration but allocates no resources.
 
-Timing uses monotonic elapsed wall time while running. At most one sample is generated per due measurement per tick; delayed ticks skip historical deadlines rather than replaying missed samples. Seeds reproduce runs with the same sequence of time steps and control events. Live OS scheduling means two wall-clock runs are not bit-identical.
+`web` retains FastAPI, WebSockets, plain JavaScript, the existing SVG schematic and
+bounded Chart.js histories. It displays equipment and device readings separately,
+including simulated sample ages and interface-specific maps/status/toggles.
+Generation/rebuild tokens protect selection/reset; envelope sequences protect
+out-of-order snapshots. The same catalogue includes three composed chiller
+installations, the test bench and a clearly labelled v1 compatibility chiller.
+The primary default is the composed TCP PLC chiller when available; the legacy
+path remains selectable and works through `SIMULATION_PATH`.
+
+Run exactly one ASGI worker. Seeds reproduce identical time-step/control sequences,
+not OS scheduling. Source sample intervals, network acquisition frequency, UA
+publication/subscription intervals and the browser's up-to-5-Hz refresh are distinct.
+Modbus returns latest values; UA subscriptions normally notify changes, and neither
+promises delivery of every generated sample. See [v2 configuration](configuration-v2.md),
+[OPC UA timing/quality](opcua.md), [RTU](serial.md) and [complete maps](interface-maps.md).

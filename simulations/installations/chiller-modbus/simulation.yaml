@@ -1,0 +1,20 @@
+schema_version: 2
+kind: installation
+id: chiller-modbus
+name: Chiller — PLC / Modbus TCP
+description: Representative development chiller. Values are illustrative, not validated
+  engineering measurements.
+model: ../../models/chiller/model.yaml
+presentation: ../../models/chiller/presentation.yaml
+devices:
+  plc:
+    definition: ../../devices/chiller-plc.yaml
+interfaces:
+  plc_tcp:
+    type: modbus_tcp
+    host: 127.0.0.1
+    port: 5020
+    devices:
+    - device: plc
+      unit_id: 1
+      mappings: ../../mappings/chiller-modbus.yaml
