@@ -1,0 +1,16 @@
+schema_version: 2
+kind: device
+name: Temperature probe
+inputs:
+  process:
+    dtype: float
+    unit: °C
+measurements:
+  temperature:
+    label: Temperature probe
+    source: process
+    dtype: float
+    unit: °C
+    interval: 0.5
+    noise: 0.03
+    minimum: 0.0

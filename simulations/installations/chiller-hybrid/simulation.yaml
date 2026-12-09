@@ -1,0 +1,65 @@
+schema_version: 2
+kind: installation
+id: chiller-hybrid
+name: Chiller — Modbus PLC and independent sensors
+description: Representative development chiller. Values are illustrative, not validated
+  engineering measurements.
+model: ../../models/chiller/model.yaml
+presentation: ../../models/chiller/presentation.yaml
+devices:
+  plc:
+    definition: ../../devices/chiller-plc.yaml
+  supply_probe:
+    definition: ../../devices/temperature-probe.yaml
+    bindings:
+      process: supply_temperature
+  pressure_probe:
+    definition: ../../devices/pressure-sensor.yaml
+    bindings:
+      process: outlet_pressure
+  flow_probe:
+    definition: ../../devices/flow-meter.yaml
+    bindings:
+      process: flow_rate
+  power_meter:
+    definition: ../../devices/power-meter.yaml
+    bindings:
+      process: electrical_power
+interfaces:
+  plc_tcp:
+    type: modbus_tcp
+    host: 127.0.0.1
+    port: 5020
+    devices:
+    - device: plc
+      unit_id: 1
+      mappings: ../../mappings/chiller-modbus.yaml
+    - device: supply_probe
+      unit_id: 11
+      mappings: ../../mappings/temperature-probe-modbus.yaml
+  power_tcp:
+    type: modbus_tcp
+    host: 127.0.0.1
+    port: 5021
+    devices:
+    - device: power_meter
+      unit_id: 2
+      mappings: ../../mappings/power-meter-modbus.yaml
+  instruments_rtu:
+    type: modbus_rtu
+    enabled: false
+    serial_device: /tmp/n3-rtu-server
+    baudrate: 9600
+    data_bits: 8
+    parity: N
+    stop_bits: 1
+    devices:
+    - device: supply_probe
+      unit_id: 11
+      mappings: ../../mappings/temperature-probe-modbus.yaml
+    - device: pressure_probe
+      unit_id: 12
+      mappings: ../../mappings/pressure-sensor-modbus.yaml
+    - device: flow_probe
+      unit_id: 13
+      mappings: ../../mappings/flow-meter-modbus.yaml

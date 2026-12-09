@@ -1,0 +1,49 @@
+schema_version: 2
+kind: presentation
+svg: visualisation.svg
+charts:
+- supply_temperature
+- return_temperature
+- flow_rate
+- electrical_power
+bindings:
+- element: supply-value
+  variable: supply_temperature
+  mode: text
+  suffix: ' °C'
+- element: return-value
+  variable: return_temperature
+  mode: text
+  suffix: ' °C'
+- element: flow-value
+  variable: flow_rate
+  mode: text
+  suffix: ' m³/h'
+- element: power-value
+  variable: electrical_power
+  mode: text
+  suffix: ' kW'
+- element: inlet-value
+  variable: inlet_pressure
+  mode: text
+  suffix: ' bar'
+- element: outlet-value
+  variable: outlet_pressure
+  mode: text
+  suffix: ' bar'
+- element: compressor
+  variable: compressor_running
+  mode: active
+  suffix: ''
+- element: pump
+  variable: pump_running
+  mode: active
+  suffix: ''
+- element: water
+  variable: pump_running
+  mode: active
+  suffix: ''
+- element: chiller
+  variable: fault_code
+  mode: fault
+  suffix: ''

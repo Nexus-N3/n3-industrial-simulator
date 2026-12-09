@@ -1,13 +1,14 @@
 """Configuration-driven external Modbus reads; no simulator implementation imports."""
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from datetime import datetime, timezone
 from pathlib import Path
 import struct
 import sys
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
-from pymodbus.client import ModbusTcpClient
+from pymodbus.client import ModbusTcpClient, ModbusSerialClient
 from pymodbus.exceptions import ModbusException
 import yaml
 
@@ -47,6 +48,12 @@ class Mapping(Definition):
 
 
 class ModbusDefinition(Definition):
+    transport: Literal['tcp', 'rtu'] = 'tcp'
+    serial_device: str | None = None
+    baudrate: int = 9600
+    data_bits: int = 8
+    parity: str = 'N'
+    stop_bits: int = 1
     host: str = '127.0.0.1'
     port: int = Field(default=5020, ge=1, le=65535)
     unit_id: int = Field(default=1, ge=1, le=247)
@@ -82,16 +89,28 @@ class MeasurementReading:
     table: str
     address: int
     encoding: str
+    acquired_at: str | None = None
 
 
 class AcquisitionError(RuntimeError):
     """A complete acquisition could not be obtained."""
 
 
-def load_configuration(path=DEFAULT_SIMULATION) -> ReaderConfiguration:
+def load_configuration(path=DEFAULT_SIMULATION, interface=None, device=None, root=None) -> ReaderConfiguration:
     """Load only measurement metadata and mappings; never load runtime state/assets."""
     try:
-        return ReaderConfiguration.model_validate(yaml.safe_load(Path(path).read_text()))
+        from industrial_simulator.configuration.yaml_io import read_yaml
+        data = read_yaml(path)
+        if 'schema_version' not in data:
+            if interface not in (None, 'modbus') or device not in (None, 'legacy'):
+                raise ValueError('Legacy configurations expose interface modbus, device legacy')
+            return ReaderConfiguration.model_validate(data)
+        from industrial_simulator.configuration.clients import select_attachment
+        config, _, selected, attachment = select_attachment(path, 'modbus', interface, device, root)
+        return ReaderConfiguration.model_validate({
+            'measurements': {key: value.model_dump() for key, value in config.devices[attachment.device].measurements.items()},
+            'modbus': {**selected.model_dump(exclude={'devices'}), 'transport': 'rtu' if selected.type == 'modbus_rtu' else 'tcp',
+                       'unit_id': attachment.unit_id, 'mappings': [m.model_dump() for m in attachment.mappings]}})
     except (OSError, ValueError, yaml.YAMLError) as exc:
         raise ValueError(f'Configuration {path}: {exc}') from exc
 
@@ -162,7 +181,8 @@ def read_measurements(client, config: ReaderConfiguration, unit=None) -> list[Me
                     mapping.encoding)
         except (ModbusException, OSError, ValueError, struct.error) as exc:
             raise AcquisitionError(f'{context}: {exc}') from exc
-    return [readings[(m.table, m.address)] for m in config.modbus.mappings]
+    acquired = datetime.now(timezone.utc).isoformat(timespec='milliseconds')
+    return [replace(readings[(m.table, m.address)], acquired_at=acquired) for m in config.modbus.mappings]
 
 
 def format_reading(reading, include_raw=False):
@@ -178,6 +198,10 @@ def format_reading(reading, include_raw=False):
 def connection_arguments(parser):
     parser.add_argument('--simulation', type=Path, default=DEFAULT_SIMULATION,
                         help='simulation YAML (default: bundled chiller)')
+    parser.add_argument('--interface', help='installation interface ID (required if ambiguous)')
+    parser.add_argument('--device', help='logical device ID (required if ambiguous)')
+    parser.add_argument('--simulation-root', type=Path, help='trusted root for composed configuration references')
+    parser.add_argument('--serial', help='override configured serial path for RTU')
     parser.add_argument('--host', help='override configured host')
     parser.add_argument('--port', type=int, help='override configured TCP port')
     parser.add_argument('--unit', type=int, help='override configured device ID')
@@ -188,7 +212,21 @@ def connection_settings(config, args):
     overrides = {name: getattr(args, arg) for name, arg in
                  [('host', 'host'), ('port', 'port'), ('unit_id', 'unit')]
                  if getattr(args, arg) is not None}
+    serial = getattr(args, 'serial', None)
+    if config.modbus.transport == 'rtu' and (args.host is not None or args.port is not None):
+        raise ValueError('--host/--port apply to TCP; use --serial for RTU')
+    if serial is not None:
+        if config.modbus.transport != 'rtu':
+            raise ValueError('--serial requires a Modbus RTU interface')
+        overrides['serial_device'] = serial
     return ModbusDefinition.model_validate({**config.modbus.model_dump(), **overrides})
+
+
+def make_client(settings, tcp_class=None, serial_class=None):
+    if settings.transport == 'rtu':
+        return (serial_class or ModbusSerialClient)(settings.serial_device, baudrate=settings.baudrate,
+            bytesize=settings.data_bits, parity=settings.parity, stopbits=settings.stop_bits, timeout=3, retries=0)
+    return (tcp_class or ModbusTcpClient)(settings.host, port=settings.port, timeout=3, retries=0)
 
 
 def main(argv=None):
@@ -196,15 +234,17 @@ def main(argv=None):
     connection_arguments(parser)
     args = parser.parse_args(argv)
     try:
-        config = load_configuration(args.simulation)
+        config = load_configuration(args.simulation, args.interface, args.device, args.simulation_root)
         settings = connection_settings(config, args)
     except ValueError as exc:
         parser.error(str(exc))
     try:
-        with ModbusTcpClient(settings.host, port=settings.port, timeout=3, retries=0) as client:
+        with make_client(settings) as client:
             if not client.connect():
                 raise AcquisitionError(f'cannot connect to {settings.host}:{settings.port}')
-            for reading in read_measurements(client, config, settings.unit_id):
+            readings = read_measurements(client, config, settings.unit_id)
+            print(f'{readings[0].acquired_at} · unit {settings.unit_id}')
+            for reading in readings:
                 print(format_reading(reading, include_raw=True))
     except (AcquisitionError, ModbusException, OSError) as exc:
         print(f'Acquisition error: {exc}', file=sys.stderr)

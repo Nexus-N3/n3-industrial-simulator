@@ -1,0 +1,12 @@
+# Optional Linux serial override. See docs/serial.md; no privileged container needed.
+services:
+  simulator:
+    user: "${SIMULATOR_UID:-10001}:${SIMULATOR_GID:-10001}"
+    # Grant rw permission for this exact device via the OCI device policy.
+    devices:
+      - "${RTU_SERVER_DEVICE:?Set RTU_SERVER_DEVICE to the actual host serial or PTY device}:/dev/n3-serial-permission:rw"
+    # PTYs require the host devpts inode, not a recreated node in a new devpts namespace.
+    volumes:
+      - type: bind
+        source: "${RTU_SERVER_DEVICE:?Set RTU_SERVER_DEVICE to the actual host serial or PTY device}"
+        target: /tmp/n3-rtu-server

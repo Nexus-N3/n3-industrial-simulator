@@ -1,0 +1,27 @@
+schema_version: 2
+kind: opcua_mapping
+mappings:
+- measurement: fault_code
+  node_id: plc.fault_code
+- measurement: pump_running
+  node_id: plc.pump_running
+- measurement: compressor_running
+  node_id: plc.compressor_running
+- measurement: temperature_setpoint
+  node_id: plc.temperature_setpoint
+- measurement: supply_temperature
+  node_id: plc.supply_temperature
+- measurement: return_temperature
+  node_id: plc.return_temperature
+- measurement: flow_rate
+  node_id: plc.flow_rate
+- measurement: inlet_pressure
+  node_id: plc.inlet_pressure
+- measurement: outlet_pressure
+  node_id: plc.outlet_pressure
+- measurement: electrical_power
+  node_id: plc.electrical_power
+- measurement: compressor_speed
+  node_id: plc.compressor_speed
+- measurement: operating_hours
+  node_id: plc.operating_hours

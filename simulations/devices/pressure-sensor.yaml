@@ -1,0 +1,16 @@
+schema_version: 2
+kind: device
+name: Pressure sensor
+inputs:
+  process:
+    dtype: float
+    unit: bar
+measurements:
+  pressure:
+    label: Pressure sensor
+    source: process
+    dtype: float
+    unit: bar
+    interval: 1.0
+    noise: 0.005
+    minimum: 0.0

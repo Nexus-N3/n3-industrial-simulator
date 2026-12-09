@@ -1,6 +1,6 @@
 FROM python:3.12.12-slim
 WORKDIR /app
-ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 WEB_HOST=0.0.0.0 MODBUS_HOST=0.0.0.0
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 WEB_HOST=0.0.0.0 INTERFACE_BIND_HOST=0.0.0.0
 COPY requirements.lock pyproject.toml ./
 COPY src ./src
 RUN pip install --no-cache-dir -r requirements.lock && pip install --no-cache-dir --no-deps --no-build-isolation .

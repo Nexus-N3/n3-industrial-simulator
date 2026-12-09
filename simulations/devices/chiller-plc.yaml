@@ -1,0 +1,16 @@
+schema_version: 2
+kind: device
+name: Chiller PLC
+aliases:
+  fault_code: fault_code
+  pump_running: pump_running
+  compressor_running: compressor_running
+  temperature_setpoint: temperature_setpoint
+  supply_temperature: supply_temperature
+  return_temperature: return_temperature
+  flow_rate: flow_rate
+  inlet_pressure: inlet_pressure
+  outlet_pressure: outlet_pressure
+  electrical_power: electrical_power
+  compressor_speed: compressor_speed
+  operating_hours: operating_hours

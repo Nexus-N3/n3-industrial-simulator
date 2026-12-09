@@ -1,4 +1,8 @@
-# Simulation configuration
+# Simulation configuration (version 1)
+
+This documents the retained unversioned schema. For reusable equipment/device/installation
+composition and multiple interfaces see [Version 2 configuration](configuration-v2.md).
+Both formats use safe loading with duplicate/merge-key rejection.
 
 See [the complete chiller YAML](../simulations/chiller/simulation.yaml) and [a small generic example](../simulations/test-bench/simulation.yaml). Unknown fields, invalid types, non-finite numeric values, invalid control ranges and references fail startup with the configuration filename and Pydantic field path.
 

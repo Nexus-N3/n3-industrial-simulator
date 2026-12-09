@@ -18,3 +18,21 @@ Poll flow every 200 ms to observe its 5 Hz updates and other measurements every 
 To compare exact initial representations, reset and immediately pause using the web API. Initial 12.0 °C supply is `[0x4140, 0x0000]`, 7.0 °C setpoint is `[0x40e0, 0x0000]`, and compressor speed is `[0x0B54]` (2900). Boolean inputs 0 and 1 are true. Engine reset is deterministic for the same sequence of steps; live timing and noise change later samples.
 
 Disable Modbus with the web button or `POST /api/modbus {"enabled":false}`. Existing connections close while simulation continues. Re-enable, reconnect the client, and verify fresh readings. External writes must receive exception 01 and cannot change controls; use the web API for setpoint or equipment controls. Read requests crossing unmapped addresses receive exception 02.
+
+## Composed and additional protocols
+
+The Modbus reader/monitor accept `--interface`, `--device`, `--simulation-root` and
+`--serial` in addition to the original connection flags. V2 configurations with
+multiple eligible interfaces/devices require explicit IDs; disabled interfaces
+are not silently filtered to guess the user's target. Unit overrides still use
+the selected device's map. `--serial` chooses the client half of a serial pair;
+`--host`/`--port` apply only to TCP. Single-read results include an acquisition UTC
+timestamp, units, wire-order raw values and mapping metadata. Reader and monitor
+share acquisition/decoding and the same transport factory.
+
+The new OPC UA reader/monitor use static NodeId/namespace definitions but acquire
+values, units, types, quality and timestamps from actual external UA sessions.
+See [OPC UA utilities](opcua.md), [RTU utilities](serial.md) and
+[complete supplied maps](interface-maps.md). Client-side Modbus decoding remains
+independent standard `struct` decoding; no utility reads internal runtime state
+or the web API as a substitute for an industrial connection.

@@ -37,14 +37,19 @@ def test_environment_overrides(config,free_port,tmp_path,monkeypatch):
     assert app.state.engine.config.modbus.unit_id==7
 
 def test_failed_engine_health_and_cleanup(config,free_port,tmp_path):
-    import pytest
     config.modbus.port=free_port;config.visualisation.svg=None
     path=tmp_path/'simulation.yaml';path.write_text(yaml.safe_dump(config.model_dump(),sort_keys=False))
     app=create_app(path)
     def fail(dt):raise RuntimeError('engine failure under test')
-    with pytest.raises(RuntimeError,match='engine failure under test'):
-        with TestClient(app) as c:
-            app.state.engine.advance=fail
-            time.sleep(.15)
-            assert c.get('/health').status_code==503
+    with TestClient(app) as c:
+        app.state.engine.advance=fail
+        time.sleep(.15)
+        assert c.get('/health').status_code==503
+        assert app.state.interface.server is None
+        state=c.get('/api/state').json()
+        assert state['lifecycle']=='failed' and state['stale'] and not state['running']
+        assert 'engine failure under test' in state['error']
+        assert c.get('/api/simulations').status_code==200
+        assert c.post('/api/simulations/select',json={'id':config.id}).status_code==200
+        assert c.get('/health').status_code==200
     assert app.state.interface.server is None

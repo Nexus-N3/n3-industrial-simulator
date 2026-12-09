@@ -5,15 +5,15 @@ import math
 import sys
 import time
 
-from pymodbus.client import ModbusTcpClient
+from pymodbus.client import ModbusTcpClient, ModbusSerialClient
 from pymodbus.exceptions import ModbusException
 
 if __package__:
     from .read_modbus import (AcquisitionError, connection_arguments, connection_settings,
-                              format_reading, load_configuration, read_measurements)
+                              format_reading, load_configuration, read_measurements, make_client)
 else:
     from read_modbus import (AcquisitionError, connection_arguments, connection_settings,
-                             format_reading, load_configuration, read_measurements)
+                             format_reading, load_configuration, read_measurements, make_client)
 
 
 def timestamp():
@@ -64,12 +64,12 @@ def main(argv=None):
     if not math.isfinite(args.interval) or args.interval <= 0:
         parser.error('--interval must be a finite positive number')
     try:
-        config = load_configuration(args.simulation)
+        config = load_configuration(args.simulation, args.interface, args.device, args.simulation_root)
         settings = connection_settings(config, args)
     except ValueError as exc:
         parser.error(str(exc))
-    client = ModbusTcpClient(settings.host, port=settings.port, timeout=3, retries=0)
-    print(f'Monitoring {settings.host}:{settings.port}, unit {settings.unit_id}', file=sys.stderr)
+    client = make_client(settings, tcp_class=ModbusTcpClient, serial_class=ModbusSerialClient)
+    print(f'Monitoring {settings.serial_device if settings.transport == "rtu" else str(settings.host)+":"+str(settings.port)}, unit {settings.unit_id}', file=sys.stderr)
     monitor(client, config, unit=settings.unit_id, interval=args.interval, raw=args.raw)
     return 0
 
