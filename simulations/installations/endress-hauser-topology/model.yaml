@@ -1,0 +1,388 @@
+schema_version: 2
+kind: equipment
+interval: 0.1
+seed: 133
+controls: {}
+signals:
+  rh33_supply_process:
+    label: RH33 supply temperature
+    dtype: float
+    unit: °C
+    initial: 80.0
+    interval: 0.5
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 80.0
+      amplitude: 0.4
+      period: 30.0
+  rh33_return_process:
+    label: RH33 return temperature
+    dtype: float
+    unit: °C
+    initial: 60.0
+    interval: 0.5
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 60.0
+      amplitude: 0.3
+      period: 30.0
+  rh33_water_process:
+    label: RH33 water flow
+    dtype: float
+    unit: m³/h
+    initial: 12.0
+    interval: 0.2
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 12.0
+      amplitude: 0.06
+      period: 30.0
+  rh33_thermal_power:
+    label: RH33 thermal power
+    dtype: float
+    unit: kW
+    initial: 279.0
+    interval: 0.5
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 279.0
+      amplitude: 1.395
+      period: 30.0
+  rh33_thermal_energy:
+    label: RH33 cumulative thermal energy
+    dtype: float
+    unit: kWh
+    initial: 1000.0
+    interval: 1.0
+    minimum: 0.0
+    behaviour:
+      kind: counter
+      rate: 0.0775
+  hart_gas_instrument_flow:
+    label: HART gas instrument flow
+    dtype: float
+    unit: m³/h
+    initial: 45.0
+    interval: 0.2
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 45.0
+      amplitude: 0.225
+      period: 30.0
+  hart_gas_instrument_consumption:
+    label: HART gas instrument consumption
+    dtype: float
+    unit: m³
+    initial: 100.0
+    interval: 1.0
+    minimum: 0.0
+    behaviour:
+      kind: counter
+      rate: 0.0125
+  hart_compressed_air_flow:
+    label: HART compressed air flow
+    dtype: float
+    unit: m³/h
+    initial: 120.0
+    interval: 0.2
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 120.0
+      amplitude: 0.6
+      period: 30.0
+  hart_compressed_air_consumption:
+    label: HART compressed air consumption
+    dtype: float
+    unit: m³
+    initial: 200.0
+    interval: 1.0
+    minimum: 0.0
+    behaviour:
+      kind: counter
+      rate: 0.03333333333333333
+  hart_gas_flow_meter_flow:
+    label: HART gas flow meter flow
+    dtype: float
+    unit: m³/h
+    initial: 60.0
+    interval: 0.2
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 60.0
+      amplitude: 0.3
+      period: 30.0
+  hart_gas_flow_meter_consumption:
+    label: HART gas flow meter consumption
+    dtype: float
+    unit: m³
+    initial: 300.0
+    interval: 1.0
+    minimum: 0.0
+    behaviour:
+      kind: counter
+      rate: 0.016666666666666666
+  hart_steam_flow_meter_flow:
+    label: HART steam flow meter flow
+    dtype: float
+    unit: m³/h
+    initial: 85.0
+    interval: 0.2
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 85.0
+      amplitude: 0.425
+      period: 30.0
+  hart_steam_flow_meter_consumption:
+    label: HART steam flow meter consumption
+    dtype: float
+    unit: m³
+    initial: 400.0
+    interval: 1.0
+    minimum: 0.0
+    behaviour:
+      kind: counter
+      rate: 0.02361111111111111
+  hart_water_flow_meter_flow:
+    label: HART water flow meter flow
+    dtype: float
+    unit: m³/h
+    initial: 18.0
+    interval: 0.2
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 18.0
+      amplitude: 0.09
+      period: 30.0
+  hart_water_flow_meter_consumption:
+    label: HART water flow meter consumption
+    dtype: float
+    unit: m³
+    initial: 500.0
+    interval: 1.0
+    minimum: 0.0
+    behaviour:
+      kind: counter
+      rate: 0.005
+  rsg45_gas_instrument_flow:
+    label: RSG45 gas instrument flow
+    dtype: float
+    unit: m³/h
+    initial: 45.0
+    interval: 0.2
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 45.0
+      amplitude: 0.225
+      period: 30.0
+  rsg45_gas_instrument_consumption:
+    label: RSG45 gas instrument consumption
+    dtype: float
+    unit: m³
+    initial: 100.0
+    interval: 1.0
+    minimum: 0.0
+    behaviour:
+      kind: counter
+      rate: 0.0125
+  rsg45_compressed_air_flow:
+    label: RSG45 compressed air flow
+    dtype: float
+    unit: m³/h
+    initial: 120.0
+    interval: 0.2
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 120.0
+      amplitude: 0.6
+      period: 30.0
+  rsg45_compressed_air_consumption:
+    label: RSG45 compressed air consumption
+    dtype: float
+    unit: m³
+    initial: 200.0
+    interval: 1.0
+    minimum: 0.0
+    behaviour:
+      kind: counter
+      rate: 0.03333333333333333
+  rsg45_gas_flow_meter_flow:
+    label: RSG45 gas flow meter flow
+    dtype: float
+    unit: m³/h
+    initial: 60.0
+    interval: 0.2
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 60.0
+      amplitude: 0.3
+      period: 30.0
+  rsg45_gas_flow_meter_consumption:
+    label: RSG45 gas flow meter consumption
+    dtype: float
+    unit: m³
+    initial: 300.0
+    interval: 1.0
+    minimum: 0.0
+    behaviour:
+      kind: counter
+      rate: 0.016666666666666666
+  rsg45_steam_flow_meter_flow:
+    label: RSG45 steam flow meter flow
+    dtype: float
+    unit: m³/h
+    initial: 85.0
+    interval: 0.2
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 85.0
+      amplitude: 0.425
+      period: 30.0
+  rsg45_steam_flow_meter_consumption:
+    label: RSG45 steam flow meter consumption
+    dtype: float
+    unit: m³
+    initial: 400.0
+    interval: 1.0
+    minimum: 0.0
+    behaviour:
+      kind: counter
+      rate: 0.02361111111111111
+  rsg45_water_flow_meter_flow:
+    label: RSG45 water flow meter flow
+    dtype: float
+    unit: m³/h
+    initial: 18.0
+    interval: 0.2
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 18.0
+      amplitude: 0.09
+      period: 30.0
+  rsg45_water_flow_meter_consumption:
+    label: RSG45 water flow meter consumption
+    dtype: float
+    unit: m³
+    initial: 500.0
+    interval: 1.0
+    minimum: 0.0
+    behaviour:
+      kind: counter
+      rate: 0.005
+  pulse_source_pulse_count:
+    label: Cumulative pulse count
+    dtype: int
+    unit: pulses
+    initial: 10000
+    interval: 1.0
+    minimum: 0.0
+    behaviour:
+      kind: counter
+      rate: 10.0
+  pulse_source_pulse_rate:
+    label: Pulse rate
+    dtype: float
+    unit: Hz
+    initial: 10.0
+    interval: 0.2
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 10.0
+      amplitude: 0.05
+      period: 30.0
+  pulse_source_consumption:
+    label: Pulse cumulative consumption
+    dtype: float
+    unit: m³
+    initial: 10.0
+    interval: 1.0
+    minimum: 0.0
+    behaviour:
+      kind: counter
+      rate: 0.01
+  rtu_instrument_1_process:
+    label: Generic RTU instrument 1
+    dtype: float
+    unit: °C
+    initial: 25.0
+    interval: 0.5
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 25.0
+      amplitude: 0.125
+      period: 30.0
+  rtu_instrument_2_process:
+    label: Generic RTU instrument 2
+    dtype: float
+    unit: bar
+    initial: 4.5
+    interval: 1.0
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 4.5
+      amplitude: 0.0225
+      period: 30.0
+  rtu_instrument_3_process:
+    label: Generic RTU instrument 3
+    dtype: float
+    unit: m³/h
+    initial: 8.0
+    interval: 0.2
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 8.0
+      amplitude: 0.04
+      period: 30.0
+  mux_instrument_1_process:
+    label: Generic HART MUX instrument 1
+    dtype: float
+    unit: °C
+    initial: 35.0
+    interval: 0.5
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 35.0
+      amplitude: 0.175
+      period: 30.0
+  mux_instrument_2_process:
+    label: Generic HART MUX instrument 2
+    dtype: float
+    unit: bar
+    initial: 6.0
+    interval: 1.0
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 6.0
+      amplitude: 0.03
+      period: 30.0
+  mux_instrument_3_process:
+    label: Generic HART MUX instrument 3
+    dtype: float
+    unit: m³/h
+    initial: 15.0
+    interval: 0.2
+    minimum: 0.0
+    behaviour:
+      kind: periodic
+      value: 15.0
+      amplitude: 0.075
+      period: 30.0

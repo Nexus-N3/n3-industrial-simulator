@@ -1,0 +1,16 @@
+Independent execution 2026-12-11T07:20:17.624346+00:00
+Isolated temporary configuration; no connections to default/user-operated ports.
+Ports: {"rh33_tcp": 43641, "hart_tcp": 52109, "pulse_tcp": 49097, "rtu_tcp": 39243, "hart_mux_tcp": 54417, "rsg45_tcp": 40633}
+PASS: 21 separate read_modbus.py processes concurrently read all 34 measurements from six endpoints.
+PASS: all 34 raw word pairs match independent struct packing of frozen authoritative instrument readings; repeated polls while paused do not advance values.
+PASS: 2.2 seconds with no external polling advanced all 13 cumulative measurements and instantaneous readings.
+PASS: disable rh33_tcp: port refuses, other five endpoints read successfully, its instrument revisions advance, re-enable restores all attached units.
+PASS: disable hart_tcp: port refuses, other five endpoints read successfully, its instrument revisions advance, re-enable restores all attached units.
+PASS: disable pulse_tcp: port refuses, other five endpoints read successfully, its instrument revisions advance, re-enable restores all attached units.
+PASS: disable rtu_tcp: port refuses, other five endpoints read successfully, its instrument revisions advance, re-enable restores all attached units.
+PASS: disable hart_mux_tcp: port refuses, other five endpoints read successfully, its instrument revisions advance, re-enable restores all attached units.
+PASS: disable rsg45_tcp: port refuses, other five endpoints read successfully, its instrument revisions advance, re-enable restores all attached units.
+PASS: unchanged persistent monitor emitted acquisition errors while disabled and Connected again after enable.
+PASS: real Chrome selection, 21 device/6 interface cards, 34 register rows, live source and sampled display, independent toggles, pause/stop/start/reset, switching and height-override isolation.
+Browser geometry: [{"viewport": 1360, "svgWidth": 1223, "svgHeight": 691.859375, "maxHeight": "none", "pageScrollWidth": 1345}, {"viewport": 1920, "svgWidth": 1278, "svgHeight": 722.96875, "maxHeight": "none", "pageScrollWidth": 1905}]
+PASS: independent live review completed; only disposable runtime configurations were altered.

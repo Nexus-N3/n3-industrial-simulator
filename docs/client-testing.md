@@ -36,3 +36,9 @@ See [OPC UA utilities](opcua.md), [RTU utilities](serial.md) and
 [complete supplied maps](interface-maps.md). Client-side Modbus decoding remains
 independent standard `struct` decoding; no utility reads internal runtime state
 or the web API as a substitute for an industrial connection.
+
+## Endress+Hauser instrumentation topology
+
+The selectable `endress-hauser-topology` installation exposes six independent Modbus TCP
+endpoints on loopback ports 5030–5035, with 34 measurements and no active PLC.
+See [topology, complete maps and acquisition instructions](endress-hauser.md).

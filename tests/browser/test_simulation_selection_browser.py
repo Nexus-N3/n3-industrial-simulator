@@ -77,8 +77,10 @@ def browser(tmp_path, request):
             for identity, interface in data['interfaces'].items():
                 if identity in assigned:
                     interface.update(host='127.0.0.1', port=assigned[identity])
-                else:
+                elif interface['type'] == 'modbus_rtu':
                     interface['serial_device'] = str(tmp_path/'missing-serial')
+                else:
+                    interface.update(host='127.0.0.1', port=unused_port())
             path.write_text(yaml.safe_dump(data, sort_keys=False))
     else:
         root.mkdir()
@@ -129,7 +131,7 @@ def browser(tmp_path, request):
             browser.call('Page.navigate', {'url': f'http://127.0.0.1:{web_port}'})
             wait_for(lambda: browser.js(f"typeof current !== 'undefined' && current?.active_id === {json.dumps(initial_id)}"))
             browser.ready(initial_id)
-            count = 6 if expanded else 3
+            count = 7 if expanded else 3
             wait_for(lambda: browser.js(f"document.getElementById('simulation-select').options.length === {count}"))
             yield browser, root
             assert not browser.exceptions, browser.exceptions
@@ -335,3 +337,43 @@ def test_obsolete_handlers_rejected_after_real_websocket_reconnect(browser):
     assert browser.js("fetch('/api/state').then(r=>r.json()).then(s=>s.controls.enabled && s.modbus.desired_enabled)")
     browser.js("document.getElementById('control-enabled').click()")
     wait_for(lambda: browser.js('current.controls.enabled === false'))
+
+
+@pytest.mark.parametrize('browser', ['expanded'], indirect=True)
+def test_endress_hauser_topology_selection_presentation_and_interfaces(browser):
+    browser, root = browser
+    browser.select('endress-hauser-topology')
+    assert browser.js("document.querySelectorAll('.interface-card').length") == 6
+    assert browser.js("document.querySelectorAll('.device-card').length") == 21
+    assert browser.js("document.querySelectorAll('#controls input').length") == 0
+    assert browser.js("document.querySelectorAll('#schematic svg').length") == 1
+    assert browser.js("document.querySelector('#schematic svg').textContent.includes('CompactLogix L2')")
+    assert browser.js("document.getElementById('live-0').textContent.includes('kW')")
+    # This fixture remaps all TCP ports; only interface cards should show endpoints.
+    assert browser.js("""Object.entries(config.interfaces).every(([id, iface]) => {
+      const svg = document.querySelector('#schematic svg');
+      const labels = [...svg.querySelectorAll('text')].map(e => e.textContent);
+      return labels.filter(label => label === id).length === 1 &&
+        !svg.textContent.includes(iface.host) &&
+        !/127\\.0\\.0\\.1|:503[0-5]/.test(svg.textContent) &&
+        document.getElementById('interface-' + id).textContent.includes(`${iface.host}:${iface.port}`);
+    })""")
+    assert browser.js("""config.visualisation.bindings.every(binding =>
+      document.getElementById(binding.element).textContent ===
+        current.values[binding.variable].toFixed(binding.precision) + binding.suffix)""")
+    # Capture the rendered SVG for visual inspection, including content below the fold.
+    import base64
+    bounds = browser.js("JSON.stringify((()=>{const r=document.querySelector('#schematic svg').getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height,scale:1}})())")
+    capture = browser.call('Page.captureScreenshot', {'format':'png', 'captureBeyondViewport':True, 'clip':json.loads(bounds)})
+    (root.parent/'endress-hauser-topology.png').write_bytes(base64.b64decode(capture['data']))
+    assert browser.js("Object.values(config.interfaces).every(i => i.type === 'modbus_tcp')")
+    assert browser.js("document.querySelector('#interface-rtu_tcp').textContent.includes('13')")
+    browser.js("document.getElementById('interface-toggle-pulse_tcp').click()")
+    wait_for(lambda: browser.js('current.interfaces.pulse_tcp.desired_enabled === false'))
+    assert browser.js('current.interfaces.rh33_tcp.enabled && current.interfaces.rsg45_tcp.enabled')
+    browser.js("document.getElementById('interface-toggle-pulse_tcp').click()")
+    wait_for(lambda: browser.js('current.interfaces.pulse_tcp.enabled'))
+    browser.select('chiller-modbus')
+    assert browser.js("document.querySelectorAll('.interface-card').length") == 1
+    browser.select('endress-hauser-topology')
+    assert browser.js("document.querySelectorAll('.interface-card').length") == 6

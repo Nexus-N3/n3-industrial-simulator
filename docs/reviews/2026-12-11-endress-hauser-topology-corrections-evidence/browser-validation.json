@@ -1,0 +1,114 @@
+{
+  "endpoints": [
+    {
+      "id": "rh33_tcp",
+      "host": "127.0.0.1",
+      "port": 34775,
+      "card": "rh33_tcp · modbus_tcpLISTENING · 127.0.0.1:34775Disable rh33_tcprh33_supply · Unit 1MeasurementTableAddressEncodingScaleWord orderUnitstemperatureinput0float321big°Crh33_return · Unit 2MeasurementTableAddressEncodingScaleWord orderUnitstemperatureinput0float321big°Crh33_water · Unit 3MeasurementTableAddressEncodingScaleWord orderUnitsflowinput0float321bigm³/hrh33_thermal · Unit 4MeasurementTableAddressEncodingScaleWord orderUnitspowerinput0float321bigkWenergyinput2float321bigkWh",
+      "svgLabels": [
+        "rh33_tcp"
+      ]
+    },
+    {
+      "id": "hart_tcp",
+      "host": "127.0.0.1",
+      "port": 57705,
+      "card": "hart_tcp · modbus_tcpLISTENING · 127.0.0.1:57705Disable hart_tcphart_gas_instrument · Unit 1MeasurementTableAddressEncodingScaleWord orderUnitsflowinput0float321bigm³/hconsumptioninput2float321bigm³hart_compressed_air · Unit 2MeasurementTableAddressEncodingScaleWord orderUnitsflowinput0float321bigm³/hconsumptioninput2float321bigm³hart_gas_flow_meter · Unit 3MeasurementTableAddressEncodingScaleWord orderUnitsflowinput0float321bigm³/hconsumptioninput2float321bigm³hart_steam_flow_meter · Unit 4MeasurementTableAddressEncodingScaleWord orderUnitsflowinput0float321bigm³/hconsumptioninput2float321bigm³hart_water_flow_meter · Unit 5MeasurementTableAddressEncodingScaleWord orderUnitsflowinput0float321bigm³/hconsumptioninput2float321bigm³",
+      "svgLabels": [
+        "hart_tcp"
+      ]
+    },
+    {
+      "id": "pulse_tcp",
+      "host": "127.0.0.1",
+      "port": 41639,
+      "card": "pulse_tcp · modbus_tcpLISTENING · 127.0.0.1:41639Disable pulse_tcppulse_source · Unit 1MeasurementTableAddressEncodingScaleWord orderUnitspulse_countinput0uint321bigpulsespulse_rateinput2float321bigHzconsumptioninput4float321bigm³",
+      "svgLabels": [
+        "pulse_tcp"
+      ]
+    },
+    {
+      "id": "rtu_tcp",
+      "host": "127.0.0.1",
+      "port": 55943,
+      "card": "rtu_tcp · modbus_tcpLISTENING · 127.0.0.1:55943Disable rtu_tcprtu_instrument_1 · Unit 11MeasurementTableAddressEncodingScaleWord orderUnitstemperatureinput0float321big°Crtu_instrument_2 · Unit 12MeasurementTableAddressEncodingScaleWord orderUnitspressureinput0float321bigbarrtu_instrument_3 · Unit 13MeasurementTableAddressEncodingScaleWord orderUnitsflowinput0float321bigm³/h",
+      "svgLabels": [
+        "rtu_tcp"
+      ]
+    },
+    {
+      "id": "hart_mux_tcp",
+      "host": "127.0.0.1",
+      "port": 41089,
+      "card": "hart_mux_tcp · modbus_tcpLISTENING · 127.0.0.1:41089Disable hart_mux_tcpmux_instrument_1 · Unit 21MeasurementTableAddressEncodingScaleWord orderUnitstemperatureinput0float321big°Cmux_instrument_2 · Unit 22MeasurementTableAddressEncodingScaleWord orderUnitspressureinput0float321bigbarmux_instrument_3 · Unit 23MeasurementTableAddressEncodingScaleWord orderUnitsflowinput0float321bigm³/h",
+      "svgLabels": [
+        "hart_mux_tcp"
+      ]
+    },
+    {
+      "id": "rsg45_tcp",
+      "host": "127.0.0.1",
+      "port": 36233,
+      "card": "rsg45_tcp · modbus_tcpLISTENING · 127.0.0.1:36233Disable rsg45_tcprsg45_gas_instrument · Unit 1MeasurementTableAddressEncodingScaleWord orderUnitsflowinput0float321bigm³/hconsumptioninput2float321bigm³rsg45_compressed_air · Unit 2MeasurementTableAddressEncodingScaleWord orderUnitsflowinput0float321bigm³/hconsumptioninput2float321bigm³rsg45_gas_flow_meter · Unit 3MeasurementTableAddressEncodingScaleWord orderUnitsflowinput0float321bigm³/hconsumptioninput2float321bigm³rsg45_steam_flow_meter · Unit 4MeasurementTableAddressEncodingScaleWord orderUnitsflowinput0float321bigm³/hconsumptioninput2float321bigm³rsg45_water_flow_meter · Unit 5MeasurementTableAddressEncodingScaleWord orderUnitsflowinput0float321bigm³/hconsumptioninput2float321bigm³",
+      "svgLabels": [
+        "rsg45_tcp"
+      ]
+    }
+  ],
+  "live_before": [
+    "279.00 kW",
+    "60.00 m³/h",
+    "10.00 Hz",
+    "25.00 °C",
+    "6.00 bar",
+    "18.00 m³/h"
+  ],
+  "live_after": [
+    "279.29 kW",
+    "60.06 m³/h",
+    "10.01 Hz",
+    "25.03 °C",
+    "6.01 bar",
+    "18.02 m³/h"
+  ],
+  "external_reads": [
+    {
+      "interface": "rh33_tcp",
+      "device": "rh33_supply",
+      "output": "2026-12-11T07:53:57.568+00:00 · unit 1\nTemperature probe [temperature]: 80.0915 °C; raw=[17056, 11999] (input@0)\n"
+    },
+    {
+      "interface": "hart_tcp",
+      "device": "hart_gas_instrument",
+      "output": "2026-12-11T07:53:57.802+00:00 · unit 1\nFlow [flow]: 45.0746 m³/h; raw=[16948, 19569] (input@0)\nConsumption [consumption]: 100.013 m³; raw=[17096, 1654] (input@2)\n"
+    },
+    {
+      "interface": "pulse_tcp",
+      "device": "pulse_source",
+      "output": "2026-12-11T07:53:58.030+00:00 · unit 1\nPulse count [pulse_count]: 10010 pulses; raw=[0, 10010] (input@0)\nPulse rate [pulse_rate]: 10.0186 Hz; raw=[16672, 19466] (input@2)\nConsumption [consumption]: 10.0101 m³; raw=[16672, 10585] (input@4)\n"
+    },
+    {
+      "interface": "rtu_tcp",
+      "device": "rtu_instrument_1",
+      "output": "2026-12-11T07:53:58.242+00:00 · unit 11\nTemperature probe [temperature]: 25.0797 °C; raw=[16840, 41780] (input@0)\n"
+    },
+    {
+      "interface": "hart_mux_tcp",
+      "device": "mux_instrument_1",
+      "output": "2026-12-11T07:53:58.459+00:00 · unit 21\nTemperature probe [temperature]: 35.0887 °C; raw=[16908, 23251] (input@0)\n"
+    },
+    {
+      "interface": "rsg45_tcp",
+      "device": "rsg45_gas_instrument",
+      "output": "2026-12-11T07:53:58.658+00:00 · unit 1\nFlow [flow]: 45.1092 m³/h; raw=[16948, 28622] (input@0)\nConsumption [consumption]: 100.025 m³; raw=[17096, 3305] (input@2)\n"
+    }
+  ],
+  "svg_bounds": {
+    "x": 61,
+    "y": 416,
+    "width": 1223,
+    "height": 691.859375,
+    "scale": 1
+  },
+  "browser_exceptions": []
+}

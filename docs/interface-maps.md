@@ -131,3 +131,9 @@ Independent instruments add their own configured noise and therefore need not
 match those exact model values. Their raw words are encoded from centrally sampled
 readings, never randomised during a protocol read. The supplied power meter and
 RTU probes are illustrative profiles, not commercial product maps.
+
+## Endress+Hauser instrumentation topology
+
+The selectable `endress-hauser-topology` installation exposes six independent Modbus TCP
+endpoints on loopback ports 5030–5035, with 34 measurements and no active PLC.
+See [topology, complete maps and acquisition instructions](endress-hauser.md).

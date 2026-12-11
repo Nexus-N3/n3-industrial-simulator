@@ -1,0 +1,35 @@
+schema_version: 2
+kind: device
+name: Generic pulse measurement source
+inputs:
+  pulse_count:
+    dtype: int
+    unit: pulses
+  pulse_rate:
+    dtype: float
+    unit: Hz
+  consumption:
+    dtype: float
+    unit: m³
+measurements:
+  pulse_count:
+    label: Pulse count
+    source: pulse_count
+    dtype: int
+    unit: pulses
+    interval: 1.0
+    minimum: 0.0
+  pulse_rate:
+    label: Pulse rate
+    source: pulse_rate
+    dtype: float
+    unit: Hz
+    interval: 0.2
+    minimum: 0.0
+  consumption:
+    label: Consumption
+    source: consumption
+    dtype: float
+    unit: m³
+    interval: 1.0
+    minimum: 0.0

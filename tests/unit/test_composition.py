@@ -96,7 +96,7 @@ def test_duplicate_keys_versions_and_containment(tree,tmp_path):
 
 def test_catalogue_explicit_entries_and_deterministic_resolution(tree):
     catalogue=SimulationCatalogue(tree)
-    assert len(catalogue.entries)==5 and all(e['available'] for e in catalogue.entries)
+    assert len(catalogue.entries)==6 and all(e['available'] for e in catalogue.entries)
     a=catalogue.resolve('chiller-modbus');b=catalogue.resolve('chiller-modbus')
     assert a.fingerprint==b.fingerprint and a.config==b.config
     model=tree/'models/chiller/model.yaml'

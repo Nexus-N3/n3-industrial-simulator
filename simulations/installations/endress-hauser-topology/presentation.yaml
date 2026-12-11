@@ -1,0 +1,39 @@
+schema_version: 2
+kind: presentation
+svg: visualisation.svg
+charts:
+- rh33_thermal_power
+- hart_gas_flow_meter_flow
+- pulse_source_pulse_rate
+- rsg45_water_flow_meter_flow
+bindings:
+- element: live-0
+  variable: rh33_thermal_power
+  mode: text
+  precision: 2
+  suffix: ' kW'
+- element: live-1
+  variable: hart_gas_flow_meter_flow
+  mode: text
+  precision: 2
+  suffix: ' m³/h'
+- element: live-2
+  variable: pulse_source_pulse_rate
+  mode: text
+  precision: 2
+  suffix: ' Hz'
+- element: live-3
+  variable: rtu_instrument_1_process
+  mode: text
+  precision: 2
+  suffix: ' °C'
+- element: live-4
+  variable: mux_instrument_2_process
+  mode: text
+  precision: 2
+  suffix: ' bar'
+- element: live-5
+  variable: rsg45_water_flow_meter_flow
+  mode: text
+  precision: 2
+  suffix: ' m³/h'

@@ -1,0 +1,200 @@
+schema_version: 2
+kind: installation
+id: endress-hauser-topology
+name: Endress+Hauser
+description: Illustrative industrial instrumentation network for external Modbus TCP
+  acquisition; no commercial firmware or register-map compatibility.
+model: model.yaml
+presentation: presentation.yaml
+devices:
+  rh33_supply:
+    definition: ../../devices/temperature-probe.yaml
+    bindings:
+      process: rh33_supply_process
+  rh33_return:
+    definition: ../../devices/temperature-probe.yaml
+    bindings:
+      process: rh33_return_process
+  rh33_water:
+    definition: ../../devices/flow-meter.yaml
+    bindings:
+      process: rh33_water_process
+  rh33_thermal:
+    definition: ../../devices/thermal-energy-meter.yaml
+    bindings:
+      power: rh33_thermal_power
+      energy: rh33_thermal_energy
+  hart_gas_instrument:
+    definition: ../../devices/flow-total-meter.yaml
+    bindings:
+      flow: hart_gas_instrument_flow
+      consumption: hart_gas_instrument_consumption
+  hart_compressed_air:
+    definition: ../../devices/flow-total-meter.yaml
+    bindings:
+      flow: hart_compressed_air_flow
+      consumption: hart_compressed_air_consumption
+  hart_gas_flow_meter:
+    definition: ../../devices/flow-total-meter.yaml
+    bindings:
+      flow: hart_gas_flow_meter_flow
+      consumption: hart_gas_flow_meter_consumption
+  hart_steam_flow_meter:
+    definition: ../../devices/flow-total-meter.yaml
+    bindings:
+      flow: hart_steam_flow_meter_flow
+      consumption: hart_steam_flow_meter_consumption
+  hart_water_flow_meter:
+    definition: ../../devices/flow-total-meter.yaml
+    bindings:
+      flow: hart_water_flow_meter_flow
+      consumption: hart_water_flow_meter_consumption
+  rsg45_gas_instrument:
+    definition: ../../devices/flow-total-meter.yaml
+    bindings:
+      flow: rsg45_gas_instrument_flow
+      consumption: rsg45_gas_instrument_consumption
+  rsg45_compressed_air:
+    definition: ../../devices/flow-total-meter.yaml
+    bindings:
+      flow: rsg45_compressed_air_flow
+      consumption: rsg45_compressed_air_consumption
+  rsg45_gas_flow_meter:
+    definition: ../../devices/flow-total-meter.yaml
+    bindings:
+      flow: rsg45_gas_flow_meter_flow
+      consumption: rsg45_gas_flow_meter_consumption
+  rsg45_steam_flow_meter:
+    definition: ../../devices/flow-total-meter.yaml
+    bindings:
+      flow: rsg45_steam_flow_meter_flow
+      consumption: rsg45_steam_flow_meter_consumption
+  rsg45_water_flow_meter:
+    definition: ../../devices/flow-total-meter.yaml
+    bindings:
+      flow: rsg45_water_flow_meter_flow
+      consumption: rsg45_water_flow_meter_consumption
+  pulse_source:
+    definition: ../../devices/pulse-meter.yaml
+    bindings:
+      pulse_count: pulse_source_pulse_count
+      pulse_rate: pulse_source_pulse_rate
+      consumption: pulse_source_consumption
+  rtu_instrument_1:
+    definition: ../../devices/temperature-probe.yaml
+    bindings:
+      process: rtu_instrument_1_process
+  rtu_instrument_2:
+    definition: ../../devices/pressure-sensor.yaml
+    bindings:
+      process: rtu_instrument_2_process
+  rtu_instrument_3:
+    definition: ../../devices/flow-meter.yaml
+    bindings:
+      process: rtu_instrument_3_process
+  mux_instrument_1:
+    definition: ../../devices/temperature-probe.yaml
+    bindings:
+      process: mux_instrument_1_process
+  mux_instrument_2:
+    definition: ../../devices/pressure-sensor.yaml
+    bindings:
+      process: mux_instrument_2_process
+  mux_instrument_3:
+    definition: ../../devices/flow-meter.yaml
+    bindings:
+      process: mux_instrument_3_process
+interfaces:
+  rh33_tcp:
+    type: modbus_tcp
+    host: 127.0.0.1
+    port: 5030
+    devices:
+    - device: rh33_supply
+      unit_id: 1
+      mappings: ../../mappings/temperature-probe-modbus.yaml
+    - device: rh33_return
+      unit_id: 2
+      mappings: ../../mappings/temperature-probe-modbus.yaml
+    - device: rh33_water
+      unit_id: 3
+      mappings: ../../mappings/flow-meter-modbus.yaml
+    - device: rh33_thermal
+      unit_id: 4
+      mappings: ../../mappings/thermal-energy-modbus.yaml
+  hart_tcp:
+    type: modbus_tcp
+    host: 127.0.0.1
+    port: 5031
+    devices:
+    - device: hart_gas_instrument
+      unit_id: 1
+      mappings: ../../mappings/flow-total-modbus.yaml
+    - device: hart_compressed_air
+      unit_id: 2
+      mappings: ../../mappings/flow-total-modbus.yaml
+    - device: hart_gas_flow_meter
+      unit_id: 3
+      mappings: ../../mappings/flow-total-modbus.yaml
+    - device: hart_steam_flow_meter
+      unit_id: 4
+      mappings: ../../mappings/flow-total-modbus.yaml
+    - device: hart_water_flow_meter
+      unit_id: 5
+      mappings: ../../mappings/flow-total-modbus.yaml
+  pulse_tcp:
+    type: modbus_tcp
+    host: 127.0.0.1
+    port: 5032
+    devices:
+    - device: pulse_source
+      unit_id: 1
+      mappings: ../../mappings/pulse-meter-modbus.yaml
+  rtu_tcp:
+    type: modbus_tcp
+    host: 127.0.0.1
+    port: 5033
+    devices:
+    - device: rtu_instrument_1
+      unit_id: 11
+      mappings: ../../mappings/temperature-probe-modbus.yaml
+    - device: rtu_instrument_2
+      unit_id: 12
+      mappings: ../../mappings/pressure-sensor-modbus.yaml
+    - device: rtu_instrument_3
+      unit_id: 13
+      mappings: ../../mappings/flow-meter-modbus.yaml
+  hart_mux_tcp:
+    type: modbus_tcp
+    host: 127.0.0.1
+    port: 5034
+    devices:
+    - device: mux_instrument_1
+      unit_id: 21
+      mappings: ../../mappings/temperature-probe-modbus.yaml
+    - device: mux_instrument_2
+      unit_id: 22
+      mappings: ../../mappings/pressure-sensor-modbus.yaml
+    - device: mux_instrument_3
+      unit_id: 23
+      mappings: ../../mappings/flow-meter-modbus.yaml
+  rsg45_tcp:
+    type: modbus_tcp
+    host: 127.0.0.1
+    port: 5035
+    devices:
+    - device: rsg45_gas_instrument
+      unit_id: 1
+      mappings: ../../mappings/flow-total-modbus.yaml
+    - device: rsg45_compressed_air
+      unit_id: 2
+      mappings: ../../mappings/flow-total-modbus.yaml
+    - device: rsg45_gas_flow_meter
+      unit_id: 3
+      mappings: ../../mappings/flow-total-modbus.yaml
+    - device: rsg45_steam_flow_meter
+      unit_id: 4
+      mappings: ../../mappings/flow-total-modbus.yaml
+    - device: rsg45_water_flow_meter
+      unit_id: 5
+      mappings: ../../mappings/flow-total-modbus.yaml

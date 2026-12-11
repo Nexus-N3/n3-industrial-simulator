@@ -1,0 +1,24 @@
+Independent review execution, 2026-12-11
+Command: .venv/bin/pytest -q
+Interpreter: Python 3.12.13
+Result: exit 0; no failed or skipped cases.
+
+200 passed, 1 warning in 141.78s (0:02:21)
+
+Existing warning:
+.venv/lib/python3.12/site-packages/starlette/testclient.py:45
+DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated,
+use anyio.from_thread.BlockingPortal instead.
+
+Command: .venv/bin/python -m pip check
+Result: exit 0; No broken requirements found.
+Additional pip diagnostic: /home/mike/.cache/pip is not writable; cache disabled.
+
+Command: PYTHONPYCACHEPREFIX=/tmp/eh-review-pycache .venv/bin/python -m compileall -q src scripts tests
+Result: exit 0; no compilation errors.
+
+Command: git diff --check
+Result: exit 0; no whitespace errors.
+
+Exact installed-lock audit is in static-checks.txt. All active pins except the
+absent build tool setuptools==80.9.0 match; no packages were installed or changed.
