@@ -67,7 +67,8 @@ class Browser:
 @pytest.fixture
 def browser(tmp_path, request):
     root = tmp_path / 'simulations'
-    expanded = getattr(request, 'param', None) == 'expanded'
+    remote = getattr(request, 'param', None) == 'remote'
+    expanded = getattr(request, 'param', None) in ('expanded', 'remote')
     if expanded:
         import yaml
         shutil.copytree(ROOT/'simulations', root)
@@ -100,6 +101,21 @@ def browser(tmp_path, request):
     log = (tmp_path/'server.log').open('w+')
     chrome_log = (tmp_path/'chrome.log').open('w+')
     try:
+        host_url = None
+        if remote:
+            path = root/'installations/chiller-network/simulation.yaml'
+            data = yaml.safe_load(path.read_text())
+            host_port = unused_port()
+            host_url = f'http://127.0.0.1:{host_port}'
+            env['SIMULATION_PATH'] = str(path)
+            host = subprocess.Popen([sys.executable, '-m', 'uvicorn', 'industrial_simulator.web.app:create_app',
+                '--factory', '--host', '127.0.0.1', '--port', str(host_port)],
+                cwd=ROOT, env=env, stdout=log, stderr=log)
+            processes.append(host)
+            env.update(MEASUREMENT_SOURCE='remote-modbus', REMOTE_MODBUS_HOST='127.0.0.1',
+                REMOTE_MODBUS_PORT=str(data['interfaces']['gateway_tcp']['port']),
+                REMOTE_POLL_INTERVAL='.2', REMOTE_STALE_AFTER='1.0')
+            initial_id = 'chiller-network'
         server = subprocess.Popen([sys.executable, '-m', 'uvicorn', 'industrial_simulator.web.app:create_app',
                                    '--factory', '--host', '127.0.0.1', '--port', str(web_port)],
                                   cwd=ROOT, env=env, stdout=log, stderr=log)
@@ -126,12 +142,13 @@ def browser(tmp_path, request):
         target = next(t for t in targets if t['type'] == 'page')
         with connect(target['webSocketDebuggerUrl']) as ws:
             browser = Browser(ws)
+            browser.host_url = host_url
             browser.call('Runtime.enable')
             browser.call('Emulation.setDeviceMetricsOverride', {'width': 1360, 'height': 1600, 'deviceScaleFactor': 1, 'mobile': False})
             browser.call('Page.navigate', {'url': f'http://127.0.0.1:{web_port}'})
             wait_for(lambda: browser.js(f"typeof current !== 'undefined' && current?.active_id === {json.dumps(initial_id)}"))
             browser.ready(initial_id)
-            count = 7 if expanded else 3
+            count = 8 if expanded else 3
             wait_for(lambda: browser.js(f"document.getElementById('simulation-select').options.length === {count}"))
             yield browser, root
             assert not browser.exceptions, browser.exceptions

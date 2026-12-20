@@ -10,6 +10,7 @@ from industrial_simulator.engine import Engine
 from industrial_simulator.engine.instruments import InstrumentEngine
 from industrial_simulator.protocols.opcua import OpcuaInterface
 from industrial_simulator.protocols.modbus import ModbusInterface
+from industrial_simulator.acquisition.remote import RemoteRuntime, validate_remote
 
 log = logging.getLogger(__name__)
 
@@ -50,6 +51,9 @@ class ActiveRuntime:
             self.interfaces['modbus'] = ModbusInterface(self.engine, readable=lambda: self.ready)
         for identity, adapter in self.interfaces.items():
             adapter.on_failure = lambda error, identity=identity: self.interface_failure(self, identity, error)
+
+    def snapshot(self):
+        return self.engine.snapshot()
 
     @property
     def interface(self):
@@ -104,7 +108,10 @@ class ActiveRuntime:
 
 
 class SimulationManager:
-    def __init__(self, root, initial_path, *, overrides=None, bind_host=None):
+    def __init__(self, root, initial_path, *, overrides=None, bind_host=None, remote=None):
+        self.remote = remote
+        if remote and (overrides or bind_host is not None):
+            raise ValueError('Remote mode uses REMOTE_MODBUS_HOST/PORT; remove server bind/Modbus overrides')
         self.catalogue = SimulationCatalogue(root)
         self.initial_path = initial_path
         self.overrides = overrides or {}
@@ -133,6 +140,9 @@ class SimulationManager:
     def _prepare(self, identity):
         prepared = self.catalogue.resolve(identity)
         config = prepared.config.model_copy(deep=True)
+        if self.remote:
+            validate_remote(config)
+            return prepared
         if hasattr(config, 'interfaces'):
             if self.bind_host is not None:
                 for interface in config.interfaces.values():
@@ -165,8 +175,9 @@ class SimulationManager:
         return replace(prepared, config=config, fingerprint=fingerprint)
 
     def _build(self, prepared):
-        runtime = ActiveRuntime(prepared)
-        runtime.interface_failure = self._interface_failed
+        runtime = RemoteRuntime(prepared, self.remote) if self.remote else ActiveRuntime(prepared)
+        if not self.remote:
+            runtime.interface_failure = self._interface_failed
         self._owned.add(runtime)
         return runtime
 
@@ -176,10 +187,16 @@ class SimulationManager:
 
     @property
     def healthy(self):
+        if self.remote:
+            return bool(self.active and self.phase == 'running' and not self.resources_uncertain
+                        and self.active.snapshot()['acquisition']['status'] == 'acquiring')
         return self.phase != 'failed' and not self.resources_uncertain and not self.degraded
 
     @property
     def degraded(self):
+        if self.remote:
+            return bool(self.active and self.phase == 'running' and
+                        self.active.snapshot()['acquisition']['status'] != 'acquiring')
         return bool(self.active and self.phase in ('running', 'paused')
                     and any(a.desired_enabled and a.error for a in self.active.interfaces.values()))
 
@@ -191,7 +208,7 @@ class SimulationManager:
     def state(self):
         self.sequence += 1
         runtime = self.active
-        snapshot = runtime.engine.snapshot() if runtime else {
+        snapshot = runtime.snapshot() if runtime else {
             'elapsed': 0, 'running': False, 'revision': 0, 'values': {}, 'controls': {}}
         interfaces = {key: adapter.status() for key, adapter in runtime.interfaces.items()} if runtime else {}
         status = None
@@ -201,7 +218,8 @@ class SimulationManager:
                 status = candidate
                 if 'devices' in status:
                     status['unit_id'] = status['devices'][0]['unit_id']
-        return {**snapshot, 'running': snapshot['running'] and self.phase == 'running',
+        return {**snapshot, 'source': 'remote-modbus' if self.remote else 'local',
+                'read_only': bool(self.remote), 'running': snapshot['running'] and self.phase == 'running',
                 'active_id': runtime.prepared.config.id if runtime else None,
                 'name': runtime.prepared.config.name if runtime else None,
                 'generation': self.generation, 'sequence': self.sequence, 'lifecycle': self.phase, 'busy': self.busy,
@@ -209,6 +227,17 @@ class SimulationManager:
                 'resources_uncertain': self.resources_uncertain,
                 'stale': self.phase not in ('running', 'paused'), 'modbus': status,
                 'interfaces': interfaces, 'degraded': self.degraded}
+
+    def catalogue_snapshot(self):
+        snapshot = self.catalogue.snapshot()
+        if self.remote:
+            for entry in snapshot['entries']:
+                if entry['available']:
+                    try:
+                        self._prepare(entry['id'])
+                    except (ValueError, OSError, ArithmeticError, TypeError) as exc:
+                        entry.update(available=False, error=str(exc))
+        return snapshot
 
     def check_generation(self, generation):
         if generation is not None and generation != self.generation:
@@ -355,6 +384,15 @@ class SimulationManager:
             raise LifecycleError('Select a simulation first')
         if self.phase == 'failed' or self.resources_uncertain:
             raise LifecycleError('Runtime failed; stop to clean up and select a simulation for recovery', 503)
+        if self.remote:
+            if action != 'start':
+                raise LifecycleError('Remote acquisition supports Start/Stop only; equipment is read-only')
+            if self.phase == 'stopped':
+                await runtime.open(self._engine_done)
+                runtime.ready = True
+                self.phase = 'running'
+                self.error = None
+            return
         if action == 'pause':
             if self.phase == 'running':
                 runtime.engine.running = False
@@ -384,6 +422,8 @@ class SimulationManager:
 
     async def controls(self, changes, generation=None):
         async def update():
+            if self.remote:
+                raise LifecycleError('Remote acquisition is read-only')
             if self.active is None or self.phase == 'failed':
                 raise LifecycleError('No usable simulation is active')
             try:
@@ -393,6 +433,8 @@ class SimulationManager:
         return await self._submit(update, generation)
 
     async def modbus(self, enabled, generation=None):
+        if self.remote:
+            raise LifecycleError('Remote acquisition has no local protocol server')
         runtime = self.active
         choices = [key for key, adapter in runtime.interfaces.items()
                    if isinstance(adapter, ModbusInterface) and getattr(adapter.config, 'type', 'modbus_tcp') == 'modbus_tcp'] if runtime else []
@@ -402,6 +444,8 @@ class SimulationManager:
 
     async def set_interface(self, identity, enabled, generation=None):
         async def update():
+            if self.remote:
+                raise LifecycleError('Remote acquisition has no local protocol server')
             runtime = self.active
             if runtime is None or self.phase == 'failed':
                 raise LifecycleError('No usable simulation is active')
@@ -461,9 +505,10 @@ class SimulationManager:
                 or runtime.stopping or self.closing):
             return
         runtime.ready = False
-        runtime.engine.running = False
+        if not self.remote:
+            runtime.engine.running = False
         self.phase = 'failed'
-        failure = f'Engine failed: {error or "unexpected termination"}'
+        failure = f'{"Acquisition" if self.remote else "Engine"} failed: {error or "unexpected termination"}'
         self.error = failure
         self._changed(generation=True)
         log.error(self.error)

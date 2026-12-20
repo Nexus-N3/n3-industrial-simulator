@@ -15,8 +15,13 @@ function clearPresentation() {
 }
 function status(s) {
   $('name').textContent = s.name || 'Industrial Simulator';
-  $('simulation-status').textContent = s.lifecycle + (s.degraded ? ' · degraded interfaces' : '') + (s.stale && s.active_id ? ' · diagnostic / last values' : '');
-  $('clock').textContent = `${s.elapsed.toFixed(1)} s · ${s.active_id || 'no active simulation'} · generation ${s.generation}`;
+  $('simulation-status').textContent = (s.read_only ? 'REMOTE ACQUISITION · read-only · ' : 'LOCAL SIMULATION · ') + s.lifecycle + (s.degraded ? ' · degraded acquisition/interfaces' : '') + (s.stale && s.active_id ? ' · diagnostic / last values' : '');
+  $('clock').textContent = `${s.elapsed.toFixed(1)} s${s.read_only ? ' observer time' : ''} · ${s.active_id || 'no active simulation'} · generation ${s.generation}`;
+  $('acquisition-section').hidden = !s.read_only;
+  if (s.acquisition) {
+    const a = s.acquisition;
+    $('acquisition-status').textContent = `${a.host}:${a.port} · ${a.status.toUpperCase()} · ${a.connected ? 'TCP connected' : 'TCP disconnected'} · poll ${a.interval}s · stale after ${a.stale_after}s · ${a.successes} successful / ${a.failures} failed device acquisitions${a.error ? ' · ' + a.error : ''}`;
+  }
   $('transition').textContent = s.error || (s.busy ? `Working${s.requested_id ? ': ' + s.requested_id : '…'}` : '');
   document.body.dataset.stale = String(s.stale);
   if (!s.active_id) $('description').textContent = 'Select an available simulation to start.';
@@ -45,11 +50,12 @@ function enableControls() {
   $('simulation-load').disabled = blocked || !$('simulation-select').value || s?.resources_uncertain;
   for (const button of document.querySelectorAll('[data-action]')) {
     const action = button.dataset.action;
-    button.disabled = blocked || (action === 'stop' ? !s?.active_id && s?.lifecycle !== 'failed' : !usable);
+    button.textContent = s?.read_only && ['start', 'stop'].includes(action) ? `${action === 'start' ? 'Start' : 'Stop'} acquisition` : action[0].toUpperCase()+action.slice(1);
+    button.disabled = blocked || (s?.read_only && ['pause', 'reset'].includes(action)) || (action === 'stop' ? !s?.active_id && s?.lifecycle !== 'failed' : !usable);
   }
   $('modbus-toggle').disabled = blocked || !usable;
-  for (const button of $('interfaces').querySelectorAll('button')) button.disabled = blocked || !usable || viewGeneration !== s.generation;
-  for (const input of $('controls').querySelectorAll('input')) input.disabled = blocked || !usable || viewGeneration !== s.generation;
+  for (const button of $('interfaces').querySelectorAll('button')) button.disabled = blocked || s?.read_only || !usable || viewGeneration !== s.generation;
+  for (const input of $('controls').querySelectorAll('input')) input.disabled = blocked || s?.read_only || !usable || viewGeneration !== s.generation;
 }
 function currentAuthor() {
   return {generation: current?.generation, epoch: connectionEpoch};
@@ -96,6 +102,7 @@ async function refreshCatalogue() {
   enableControls();
 }
 function display(value, m) {
+  if (value === null || value === undefined) return 'Unavailable';
   return typeof value === 'boolean' ? (value ? 'Running' : 'Stopped') : m.dtype === 'int' ? String(value) : Number(value).toFixed(2);
 }
 function buildPresentation(definition, svg) {
@@ -114,7 +121,8 @@ function buildPresentation(definition, svg) {
     if (!validAuthor(author) || !current.modbus) return;
     return post('/api/modbus', {enabled: !current.modbus.desired_enabled}, author);
   };
-  for (const [key, c] of Object.entries(config.controls)) {
+  if (current?.read_only) element('p', 'Read-only acquisition. Equipment controls are available on the simulation host.', $('controls'));
+  for (const [key, c] of Object.entries(current?.read_only ? {} : config.controls)) {
     const label = element('label', c.label, $('controls')), input = element('input', undefined, label);
     input.id = 'control-' + key; input.type = c.dtype === 'bool' ? 'checkbox' : 'number';
     if (c.minimum !== null) input.min = c.minimum;
@@ -141,7 +149,7 @@ function buildPresentation(definition, svg) {
     const box = element('div', undefined, $('charts')); box.className = 'chart';
     const canvas = element('canvas', undefined, box), m = config.measurements[key];
     if (typeof Chart === 'undefined') { box.textContent = 'Chart.js could not load'; continue; }
-    charts[key] = new Chart(canvas, {type: 'line', data: {labels: [], datasets: [{label: m.label + ' (' + m.unit + ')', data: [], borderColor: '#43d9ad', borderWidth: 2, pointRadius: 0, tension: 0.2}]},
+    charts[key] = new Chart(canvas, {type: 'line', data: {labels: [], datasets: [{label: m.label + ' (' + m.unit + ')', data: [], borderColor: '#43d9ad', borderWidth: 2, pointRadius: 0, tension: 0.2, spanGaps: false}]},
       options: {responsive: true, maintainAspectRatio: false, animation: false,
         scales: {x: {ticks: {maxTicksLimit: 5, color: '#91a5bc'}, grid: {color: '#23344b'}}, y: {ticks: {color: '#91a5bc'}, grid: {color: '#23344b'}}}, plugins: {legend: {labels: {color: '#c5d5e9'}}}}});
   }
@@ -188,7 +196,9 @@ function buildDevicesAndInterfaces() {
     const card = element('section', undefined, $('interfaces')); card.className = 'panel interface-card'; card.id = 'interface-' + id;
     element('h2', id + ' · ' + iface.type, card);
     element('p', '', card).id = 'interface-status-' + id;
+    if (current?.read_only) $('interface-status-' + id).textContent = 'Remote register map · effective endpoint and status shown above';
     const button = element('button', 'Interface', card); button.id = 'interface-toggle-' + id;
+    button.hidden = Boolean(current?.read_only);
     button.onclick = () => {
       if (!validAuthor(author) || !current.interfaces?.[id]) return;
       return post('/api/interfaces/' + encodeURIComponent(id), {enabled: !current.interfaces[id].desired_enabled}, author);
@@ -214,13 +224,21 @@ function buildDevicesAndInterfaces() {
 function renderMeasurements(s) {
   if (!config || viewGeneration !== s.generation) return;
   for (const [key, v] of Object.entries(s.values)) {
-    const field = $('value-' + key); if (field) field.textContent = display(v, config.measurements[key]);
+    const field = $('value-' + key);
+    if (field) {
+      const q = s.value_quality?.[key];
+      field.textContent = v === null && q?.quality === 'stale' ? 'Stale / unavailable' : display(v, config.measurements[key]);
+      field.title = q ? `${q.quality}${q.source ? ' · '+q.source.device+'.'+q.source.measurement : ''}${q.acquired_at ? ' · '+q.acquired_at : ''}` : '';
+    }
   }
   for (const [id, device] of Object.entries(s.devices || {})) {
     for (const [name, reading] of Object.entries(device.measurements)) {
       const field = $('device-value-' + id + '-' + name), age = $('device-age-' + id + '-' + name);
-      if (field) field.textContent = display(reading.value, reading);
-      if (age) age.textContent = `age ${reading.age.toFixed(2)} s · sample ${reading.revision}`;
+      if (field) {
+        field.textContent = reading.quality === 'stale' ? 'Stale / unavailable' : display(reading.value, reading);
+        field.title = reading.last_value !== undefined && reading.last_value !== null ? `Last acquired: ${reading.last_value} ${reading.unit}` : '';
+      }
+      if (age) age.textContent = s.read_only ? `${reading.quality} · ${reading.age === null ? 'never acquired' : 'age '+reading.age.toFixed(2)+' s'} · ${device.successes} successful / ${device.failures} failed · attempt ${device.last_attempt || 'none'} · success ${device.last_success || 'none'} · ${device.response_ms === null ? 'no response time' : device.response_ms.toFixed(1)+' ms'}${device.error ? ' · '+device.error : ''}` : `age ${reading.age.toFixed(2)} s · sample ${reading.revision}`;
     }
   }
   renderInterfaces(s);
@@ -231,11 +249,22 @@ function renderMeasurements(s) {
   for (const b of config.visualisation.bindings) {
     const e = $('schematic').querySelector('[id="' + CSS.escape(b.element) + '"]'); if (!e) continue;
     const v = {...s.controls, ...s.values}[b.variable];
-    if (b.mode === 'text') e.textContent = (typeof v === 'number' ? v.toFixed(b.precision) : String(v)) + b.suffix;
-    else e.classList.toggle(b.mode, Boolean(v));
+    const unavailable = v === null || v === undefined;
+    e.classList.toggle('unavailable', unavailable);
+    if (b.mode === 'text') e.textContent = unavailable ? 'Unavailable' : (typeof v === 'number' ? v.toFixed(b.precision) : String(v)) + b.suffix;
+    else {
+      e.classList.toggle(b.mode, !unavailable && Boolean(v));
+      e.setAttribute('aria-label', unavailable ? 'Operating state unavailable' : String(v));
+    }
   }
-  if (!s.stale && s.elapsed !== lastElapsed) {
+  if ((s.read_only || !s.stale) && s.elapsed !== lastElapsed) {
     for (const [key, chart] of Object.entries(charts)) {
+      if (s.read_only) {
+        const q = s.value_quality?.[key];
+        const stamp = `${q?.acquisition}:${q?.quality}`;
+        if (stamp === chart.lastAcquisition) continue;
+        chart.lastAcquisition = stamp;
+      }
       chart.data.labels.push(s.elapsed.toFixed(1) + 's'); chart.data.datasets[0].data.push(s.values[key]);
       if (chart.data.labels.length > 300) { chart.data.labels.shift(); chart.data.datasets[0].data.shift(); }
       chart.update('none');
@@ -262,6 +291,8 @@ function connect() {
   ws.onclose = () => {
     $('connection').textContent = 'Disconnected · reconnecting'; $('connection').classList.remove('online');
     ++buildToken; ++catalogueToken; ++connectionEpoch; pendingGeneration = null; clearPresentation();
+    document.body.dataset.stale = 'true';
+    if (current?.read_only) $('acquisition-status').textContent = 'Dashboard disconnected · measurements unavailable · reconnecting';
     current = null; lastSequence = -1; enableControls(); setTimeout(connect, 1000);
   };
   ws.onerror = () => ws.close();
