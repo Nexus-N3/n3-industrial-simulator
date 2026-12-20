@@ -1,0 +1,25 @@
+schema_version: 2
+kind: device
+name: Generic flow and consumption instrument
+inputs:
+  flow:
+    dtype: float
+    unit: m³/h
+  consumption:
+    dtype: float
+    unit: m³
+measurements:
+  flow:
+    label: Flow
+    source: flow
+    dtype: float
+    unit: m³/h
+    interval: 0.2
+    minimum: 0.0
+  consumption:
+    label: Consumption
+    source: consumption
+    dtype: float
+    unit: m³
+    interval: 1.0
+    minimum: 0.0

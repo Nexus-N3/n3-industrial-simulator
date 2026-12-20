@@ -131,3 +131,26 @@ Independent instruments add their own configured noise and therefore need not
 match those exact model values. Their raw words are encoded from centrally sampled
 readings, never randomised during a protocol read. The supplied power meter and
 RTU probes are illustrative profiles, not commercial product maps.
+
+## Endress+Hauser instrumentation topology
+
+The selectable `endress-hauser-topology` installation exposes six independent Modbus TCP
+endpoints on loopback ports 5030–5035, with 34 measurements and no active PLC.
+See [topology, complete maps and acquisition instructions](endress-hauser.md).
+
+## Chiller network — independent instrument reference
+
+`chiller-network` has one `gateway_tcp` interface at `127.0.0.1:5020` by default.
+Every device reads FC04 input registers 0–1 as float32, scale 1, big word order.
+
+| Device | Unit | Measurement | Unit | Independent interval |
+| --- | --- | --- | --- | --- |
+| supply_probe | 11 | temperature | °C | 0.5 s |
+| return_probe | 14 | temperature | °C | 0.5 s |
+| power_meter | 2 | power | kW | 0.5 s |
+| pressure_probe | 12 | pressure | bar | 1.0 s |
+| flow_probe | 13 | flow | m³/h | 0.2 s |
+
+No PLC or serial endpoint is included. This composes existing device/register maps;
+other installation mappings/protocols remain unchanged. See
+[remote operation and Analytics correspondence](distributed-chiller.md).

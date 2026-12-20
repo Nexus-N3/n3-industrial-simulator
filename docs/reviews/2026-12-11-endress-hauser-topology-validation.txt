@@ -1,0 +1,201 @@
+External-process validation 2026-12-11T06:31:00.362521+00:00
+Server: uvicorn on 127.0.0.1:18033; configured Modbus ports 5030–5035. Each reader is a separate OS process.
+rh33_tcp / rh33_supply
+2026-12-11T06:31:00.863+00:00 · unit 1
+Temperature probe [temperature]: 80.0556 °C; raw=[17056, 7290] (input@0)
+
+rh33_tcp / rh33_return
+2026-12-11T06:31:00.939+00:00 · unit 2
+Temperature probe [temperature]: 60.0514 °C; raw=[17008, 13478] (input@0)
+
+rh33_tcp / rh33_water
+2026-12-11T06:31:00.826+00:00 · unit 3
+Flow meter [flow]: 12.001 m³/h; raw=[16704, 1052] (input@0)
+
+rh33_tcp / rh33_thermal
+2026-12-11T06:31:00.854+00:00 · unit 4
+Power [power]: 279.147 kW; raw=[17291, 37597] (input@0)
+Energy [energy]: 1000 kWh; raw=[17530, 0] (input@2)
+
+hart_tcp / hart_gas_instrument
+2026-12-11T06:31:00.838+00:00 · unit 1
+Flow [flow]: 45.019 m³/h; raw=[16948, 4990] (input@0)
+Consumption [consumption]: 100 m³; raw=[17096, 0] (input@2)
+
+hart_tcp / hart_compressed_air
+2026-12-11T06:31:00.944+00:00 · unit 2
+Flow [flow]: 120.076 m³/h; raw=[17136, 9961] (input@0)
+Consumption [consumption]: 200 m³; raw=[17224, 0] (input@2)
+
+hart_tcp / hart_gas_flow_meter
+2026-12-11T06:31:00.820+00:00 · unit 3
+Flow [flow]: 60.0254 m³/h; raw=[17008, 6653] (input@0)
+Consumption [consumption]: 300 m³; raw=[17302, 0] (input@2)
+
+hart_tcp / hart_steam_flow_meter
+2026-12-11T06:31:00.831+00:00 · unit 4
+Flow [flow]: 85.036 m³/h; raw=[17066, 4713] (input@0)
+Consumption [consumption]: 400 m³; raw=[17352, 0] (input@2)
+
+hart_tcp / hart_water_flow_meter
+2026-12-11T06:31:00.852+00:00 · unit 5
+Flow [flow]: 18.0076 m³/h; raw=[16784, 3992] (input@0)
+Consumption [consumption]: 500 m³; raw=[17402, 0] (input@2)
+
+pulse_tcp / pulse_source
+2026-12-11T06:31:00.820+00:00 · unit 1
+Pulse count [pulse_count]: 10000 pulses; raw=[0, 10000] (input@0)
+Pulse rate [pulse_rate]: 10.0042 Hz; raw=[16672, 4435] (input@2)
+Consumption [consumption]: 10 m³; raw=[16672, 0] (input@4)
+
+rtu_tcp / rtu_instrument_1
+2026-12-11T06:31:00.811+00:00 · unit 11
+Temperature probe [temperature]: 25.0239 °C; raw=[16840, 12520] (input@0)
+
+rtu_tcp / rtu_instrument_2
+2026-12-11T06:31:01.089+00:00 · unit 12
+Pressure sensor [pressure]: 4.50475 bar; raw=[16528, 9970] (input@0)
+
+rtu_tcp / rtu_instrument_3
+2026-12-11T06:31:00.869+00:00 · unit 13
+Flow meter [flow]: 8.01282 m³/h; raw=[16640, 13442] (input@0)
+
+hart_mux_tcp / mux_instrument_1
+2026-12-11T06:31:00.837+00:00 · unit 21
+Temperature probe [temperature]: 35.0113 °C; raw=[16908, 2953] (input@0)
+
+hart_mux_tcp / mux_instrument_2
+2026-12-11T06:31:00.810+00:00 · unit 22
+Pressure sensor [pressure]: 6.00366 bar; raw=[16576, 7675] (input@0)
+
+hart_mux_tcp / mux_instrument_3
+2026-12-11T06:31:00.807+00:00 · unit 23
+Flow meter [flow]: 14.9986 m³/h; raw=[16751, 64114] (input@0)
+
+rsg45_tcp / rsg45_gas_instrument
+2026-12-11T06:31:00.827+00:00 · unit 1
+Flow [flow]: 45.019 m³/h; raw=[16948, 4990] (input@0)
+Consumption [consumption]: 100 m³; raw=[17096, 0] (input@2)
+
+rsg45_tcp / rsg45_compressed_air
+2026-12-11T06:31:00.916+00:00 · unit 2
+Flow [flow]: 120.051 m³/h; raw=[17136, 6653] (input@0)
+Consumption [consumption]: 200 m³; raw=[17224, 0] (input@2)
+
+rsg45_tcp / rsg45_gas_flow_meter
+2026-12-11T06:31:00.949+00:00 · unit 3
+Flow [flow]: 60.038 m³/h; raw=[17008, 9961] (input@0)
+Consumption [consumption]: 300 m³; raw=[17302, 0] (input@2)
+
+rsg45_tcp / rsg45_steam_flow_meter
+2026-12-11T06:31:00.858+00:00 · unit 4
+Flow [flow]: 85.036 m³/h; raw=[17066, 4713] (input@0)
+Consumption [consumption]: 400 m³; raw=[17352, 0] (input@2)
+
+rsg45_tcp / rsg45_water_flow_meter
+2026-12-11T06:31:00.834+00:00 · unit 5
+Flow [flow]: 18.0076 m³/h; raw=[16784, 3992] (input@0)
+Consumption [consumption]: 500 m³; raw=[17402, 0] (input@2)
+
+Pulse sample before no-poll interval:
+pulse_tcp / pulse_source
+2026-12-11T06:31:01.333+00:00 · unit 1
+Pulse count [pulse_count]: 10000 pulses; raw=[0, 10000] (input@0)
+Pulse rate [pulse_rate]: 10.0021 Hz; raw=[16672, 2206] (input@2)
+Consumption [consumption]: 10 m³; raw=[16672, 0] (input@4)
+
+Pulse sample after 2.2 seconds without polling:
+pulse_tcp / pulse_source
+2026-12-11T06:31:03.753+00:00 · unit 1
+Pulse count [pulse_count]: 10020 pulses; raw=[0, 10020] (input@0)
+Pulse rate [pulse_rate]: 10.026 Hz; raw=[16672, 27302] (input@2)
+Consumption [consumption]: 10.0201 m³; raw=[16672, 21097] (input@4)
+
+pulse_tcp disabled: port 5032 refuses connection.
+Read while pulse endpoint disabled:
+rh33_tcp / rh33_supply
+2026-12-11T06:31:04.866+00:00 · unit 1
+Temperature probe [temperature]: 80.2658 °C; raw=[17056, 34844] (input@0)
+
+Read while pulse endpoint disabled:
+hart_tcp / hart_gas_instrument
+2026-12-11T06:31:04.850+00:00 · unit 1
+Flow [flow]: 45.1548 m³/h; raw=[16948, 40582] (input@0)
+Consumption [consumption]: 100.038 m³; raw=[17096, 4944] (input@2)
+
+Read while pulse endpoint disabled:
+rtu_tcp / rtu_instrument_1
+2026-12-11T06:31:04.858+00:00 · unit 11
+Temperature probe [temperature]: 25.0825 °C; raw=[16840, 43245] (input@0)
+
+Read while pulse endpoint disabled:
+hart_mux_tcp / mux_instrument_1
+2026-12-11T06:31:04.850+00:00 · unit 21
+Temperature probe [temperature]: 35.0983 °C; raw=[16908, 25776] (input@0)
+
+Read while pulse endpoint disabled:
+rsg45_tcp / rsg45_gas_instrument
+2026-12-11T06:31:04.879+00:00 · unit 1
+Flow [flow]: 45.1548 m³/h; raw=[16948, 40582] (input@0)
+Consumption [consumption]: 100.038 m³; raw=[17096, 4944] (input@2)
+
+Persistent monitor stdout:
+2026-12-11T06:31:03.962+00:00
+  Pulse count [pulse_count]: 10020 pulses; raw=[0, 10020] (input@0)
+  Pulse rate [pulse_rate]: 10.0278 Hz; raw=[16672, 29165] (input@2)
+  Consumption [consumption]: 10.0201 m³; raw=[16672, 21097] (input@4)
+2026-12-11T06:31:04.162+00:00
+  Pulse count [pulse_count]: 10030 pulses; raw=[0, 10030] (input@0)
+  Pulse rate [pulse_rate]: 10.0295 Hz; raw=[16672, 30975] (input@2)
+  Consumption [consumption]: 10.0302 m³; raw=[16672, 31644] (input@4)
+2026-12-11T06:31:04.362+00:00
+  Pulse count [pulse_count]: 10030 pulses; raw=[0, 10030] (input@0)
+  Pulse rate [pulse_rate]: 10.0312 Hz; raw=[16672, 32734] (input@2)
+  Consumption [consumption]: 10.0302 m³; raw=[16672, 31644] (input@4)
+2026-12-11T06:31:04.562+00:00
+  Pulse count [pulse_count]: 10030 pulses; raw=[0, 10030] (input@0)
+  Pulse rate [pulse_rate]: 10.0328 Hz; raw=[16672, 34427] (input@2)
+  Consumption [consumption]: 10.0302 m³; raw=[16672, 31644] (input@4)
+2026-12-11T06:31:05.967+00:00
+  Pulse count [pulse_count]: 10040 pulses; raw=[0, 10040] (input@0)
+  Pulse rate [pulse_rate]: 10.0424 Hz; raw=[16672, 44445] (input@2)
+  Consumption [consumption]: 10.0403 m³; raw=[16672, 42207] (input@4)
+2026-12-11T06:31:06.167+00:00
+  Pulse count [pulse_count]: 10050 pulses; raw=[0, 10050] (input@0)
+  Pulse rate [pulse_rate]: 10.0435 Hz; raw=[16672, 45587] (input@2)
+  Consumption [consumption]: 10.0503 m³; raw=[16672, 52779] (input@4)
+2026-12-11T06:31:06.367+00:00
+  Pulse count [pulse_count]: 10050 pulses; raw=[0, 10050] (input@0)
+  Pulse rate [pulse_rate]: 10.0445 Hz; raw=[16672, 46638] (input@2)
+  Consumption [consumption]: 10.0503 m³; raw=[16672, 52779] (input@4)
+2026-12-11T06:31:06.567+00:00
+  Pulse count [pulse_count]: 10050 pulses; raw=[0, 10050] (input@0)
+  Pulse rate [pulse_rate]: 10.0454 Hz; raw=[16672, 47609] (input@2)
+  Consumption [consumption]: 10.0503 m³; raw=[16672, 52779] (input@4)
+2026-12-11T06:31:06.766+00:00
+  Pulse count [pulse_count]: 10050 pulses; raw=[0, 10050] (input@0)
+  Pulse rate [pulse_rate]: 10.0462 Hz; raw=[16672, 48493] (input@2)
+  Consumption [consumption]: 10.0503 m³; raw=[16672, 52779] (input@4)
+2026-12-11T06:31:06.967+00:00
+  Pulse count [pulse_count]: 10050 pulses; raw=[0, 10050] (input@0)
+  Pulse rate [pulse_rate]: 10.047 Hz; raw=[16672, 49291] (input@2)
+  Consumption [consumption]: 10.0503 m³; raw=[16672, 52779] (input@4)
+
+Persistent monitor stderr (failure and reconnection):
+Monitoring 127.0.0.1:5032, unit 1
+2026-12-11T06:31:03.962+00:00 Connected
+2026-12-11T06:31:04.762+00:00 Acquisition error: input address=0 count=6 unit=1: Modbus Error: [Connection] ModbusTcpClient 127.0.0.1:5032: Connection unexpectedly closed 0.000 seconds into read of unbounded read bytes without response from device before it closed connection; reconnecting after 0.2s
+Connection to (127.0.0.1, 5032) failed: [Errno 111] Connection refused
+2026-12-11T06:31:04.962+00:00 Acquisition error: connection failed; reconnecting after 0.2s
+Repeating....
+2026-12-11T06:31:05.163+00:00 Acquisition error: connection failed; reconnecting after 0.2s
+Connection to (127.0.0.1, 5032) failed: [Errno 111] Connection refused
+2026-12-11T06:31:05.363+00:00 Acquisition error: connection failed; reconnecting after 0.2s
+Connection to (127.0.0.1, 5032) failed: [Errno 111] Connection refused
+2026-12-11T06:31:05.564+00:00 Acquisition error: connection failed; reconnecting after 0.2s
+Connection to (127.0.0.1, 5032) failed: [Errno 111] Connection refused
+2026-12-11T06:31:05.765+00:00 Acquisition error: connection failed; reconnecting after 0.2s
+2026-12-11T06:31:05.966+00:00 Connected
+2026-12-11T06:31:07.124+00:00 Monitor stopped
+
+PASS: 21 logical devices / 34 measurements read concurrently over six endpoints; units 11/12/13; autonomous accumulation; unaffected endpoints; persistent monitor reconnect.

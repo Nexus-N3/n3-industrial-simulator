@@ -1,0 +1,25 @@
+schema_version: 2
+kind: device
+name: Generic thermal power and energy instrument
+inputs:
+  power:
+    dtype: float
+    unit: kW
+  energy:
+    dtype: float
+    unit: kWh
+measurements:
+  power:
+    label: Power
+    source: power
+    dtype: float
+    unit: kW
+    interval: 0.5
+    minimum: 0.0
+  energy:
+    label: Energy
+    source: energy
+    dtype: float
+    unit: kWh
+    interval: 1.0
+    minimum: 0.0

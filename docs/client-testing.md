@@ -36,3 +36,22 @@ See [OPC UA utilities](opcua.md), [RTU utilities](serial.md) and
 [complete supplied maps](interface-maps.md). Client-side Modbus decoding remains
 independent standard `struct` decoding; no utility reads internal runtime state
 or the web API as a substitute for an industrial connection.
+
+## Endress+Hauser instrumentation topology
+
+The selectable `endress-hauser-topology` installation exposes six independent Modbus TCP
+endpoints on loopback ports 5030–5035, with 34 measurements and no active PLC.
+See [topology, complete maps and acquisition instructions](endress-hauser.md).
+
+## Five-instrument gateway and remote dashboard
+
+`chiller-network` exposes units 11/14/2/12/13 on one port (5020). Select
+`--interface gateway_tcp --device supply_probe` (or `return_probe`, `power_meter`,
+`pressure_probe`, `flow_probe`) explicitly; no PLC is needed. All use FC04 address
+0, two float32 registers, big word order and scale 1. See
+[complete five-device commands and two-instance recovery checks](distributed-chiller.md).
+The reusable reader implementation now lives in `industrial_simulator.acquisition.modbus`;
+existing `scripts/read_modbus.py` imports/commands remain supported. An optional
+`stopped` predicate permits owners to stop between grouped requests; omitted by
+existing clients, it leaves their behavior unchanged. Nonfinite numeric responses
+are rejected as acquisition errors rather than becoming invalid JSON measurements.

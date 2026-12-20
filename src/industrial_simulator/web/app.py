@@ -10,6 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, StrictBool
 
 from industrial_simulator.runtime import LifecycleError, SimulationManager
+from industrial_simulator.acquisition.remote import RemoteSettings
 
 STATIC = Path(__file__).parent / 'static'
 
@@ -30,6 +31,17 @@ class Selection(BaseModel):
 
 
 def create_app(config_path=None, simulation_root=None):
+    source = os.getenv('MEASUREMENT_SOURCE', 'local')
+    if source not in ('local', 'remote-modbus'):
+        raise ValueError('MEASUREMENT_SOURCE must be local or remote-modbus')
+    remote = None
+    if source == 'remote-modbus':
+        if not (config_path or os.getenv('SIMULATION_PATH')):
+            raise ValueError('Remote mode requires an explicit SIMULATION_PATH')
+        remote = RemoteSettings(host=os.getenv('REMOTE_MODBUS_HOST', ''),
+            port=int(os.getenv('REMOTE_MODBUS_PORT', '5020')),
+            interval=float(os.getenv('REMOTE_POLL_INTERVAL', '1')),
+            stale_after=float(os.getenv('REMOTE_STALE_AFTER', '5')))
     configured_root = simulation_root or os.getenv('SIMULATION_ROOT')
     root = Path(configured_root or 'simulations').resolve()
     default = root / 'installations/chiller-modbus/simulation.yaml'
@@ -48,7 +60,8 @@ def create_app(config_path=None, simulation_root=None):
                 overrides[key] = int(overrides[key])
             except ValueError:
                 pass  # Strict validation reports the invalid override in host status.
-    manager = SimulationManager(root, initial, overrides=overrides, bind_host=os.getenv('INTERFACE_BIND_HOST'))
+    manager = SimulationManager(root, initial, overrides=overrides,
+                                bind_host=os.getenv('INTERFACE_BIND_HOST'), remote=remote)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -65,7 +78,7 @@ def create_app(config_path=None, simulation_root=None):
         # Compatibility inspection only; all routes use the manager's active runtime.
         runtime = manager.active or manager.initial
         if runtime:
-            app.state.engine = runtime.engine
+            app.state.engine = getattr(runtime, 'engine', None)
             app.state.interface = runtime.interface
             app.state.task = runtime.task
     manager.on_change = legacy_state_aliases
@@ -90,11 +103,12 @@ def create_app(config_path=None, simulation_root=None):
 
     @app.get('/api/simulations')
     async def catalogue():
-        return JSONResponse(manager.catalogue.snapshot(), headers={'Cache-Control': 'no-store'})
+        return JSONResponse(manager.catalogue_snapshot(), headers={'Cache-Control': 'no-store'})
 
     @app.post('/api/simulations/refresh')
     async def refresh():
-        return manager.catalogue.refresh()
+        manager.catalogue.refresh()
+        return manager.catalogue_snapshot()
 
     @app.post('/api/simulations/select')
     async def select(selection: Selection, if_match: Annotated[str | None, Header()] = None):
@@ -110,8 +124,9 @@ def create_app(config_path=None, simulation_root=None):
 
     @app.get('/health')
     async def health():
-        return JSONResponse({'status': 'ok' if manager.healthy else 'failed'},
-                            status_code=200 if manager.healthy else 503)
+        healthy = manager.healthy
+        status = ('ok' if healthy else manager.state().get('acquisition', {}).get('status', manager.phase))
+        return JSONResponse({'status': status}, status_code=200 if healthy else 503)
 
     @app.post('/api/simulation')
     async def simulation(action: Action, if_match: Annotated[str | None, Header()] = None):

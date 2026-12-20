@@ -1,0 +1,44 @@
+STDOUT
+2026-12-11T07:20:25.601+00:00
+  Pulse count [pulse_count]: 10060 pulses; raw=[0, 10060] (input@0)
+  Pulse rate [pulse_rate]: 10.0492 Hz; raw=[16672, 51598] (input@2)
+  Consumption [consumption]: 10.0604 m³; raw=[16672, 63375] (input@4)
+2026-12-11T07:20:25.801+00:00
+  Pulse count [pulse_count]: 10060 pulses; raw=[0, 10060] (input@0)
+  Pulse rate [pulse_rate]: 10.0495 Hz; raw=[16672, 51944] (input@2)
+  Consumption [consumption]: 10.0604 m³; raw=[16672, 63375] (input@4)
+2026-12-11T07:20:26.001+00:00
+  Pulse count [pulse_count]: 10070 pulses; raw=[0, 10070] (input@0)
+  Pulse rate [pulse_rate]: 10.0498 Hz; raw=[16672, 52199] (input@2)
+  Consumption [consumption]: 10.0705 m³; raw=[16673, 8419] (input@4)
+2026-12-11T07:20:26.803+00:00
+  Pulse count [pulse_count]: 10070 pulses; raw=[0, 10070] (input@0)
+  Pulse rate [pulse_rate]: 10.0499 Hz; raw=[16672, 52277] (input@2)
+  Consumption [consumption]: 10.0705 m³; raw=[16673, 8419] (input@4)
+2026-12-11T07:20:27.003+00:00
+  Pulse count [pulse_count]: 10080 pulses; raw=[0, 10080] (input@0)
+  Pulse rate [pulse_rate]: 10.0496 Hz; raw=[16672, 52060] (input@2)
+  Consumption [consumption]: 10.0807 m³; raw=[16673, 19045] (input@4)
+2026-12-11T07:20:27.203+00:00
+  Pulse count [pulse_count]: 10080 pulses; raw=[0, 10080] (input@0)
+  Pulse rate [pulse_rate]: 10.0494 Hz; raw=[16672, 51752] (input@2)
+  Consumption [consumption]: 10.0807 m³; raw=[16673, 19045] (input@4)
+2026-12-11T07:20:27.403+00:00
+  Pulse count [pulse_count]: 10080 pulses; raw=[0, 10080] (input@0)
+  Pulse rate [pulse_rate]: 10.049 Hz; raw=[16672, 51351] (input@2)
+  Consumption [consumption]: 10.0807 m³; raw=[16673, 19045] (input@4)
+2026-12-11T07:20:27.603+00:00
+  Pulse count [pulse_count]: 10080 pulses; raw=[0, 10080] (input@0)
+  Pulse rate [pulse_rate]: 10.0485 Hz; raw=[16672, 50857] (input@2)
+  Consumption [consumption]: 10.0807 m³; raw=[16673, 19045] (input@4)
+
+STDERR
+Monitoring 127.0.0.1:49097, unit 1
+2026-12-11T07:20:25.601+00:00 Connected
+2026-12-11T07:20:26.200+00:00 Acquisition error: input address=0 count=6 unit=1: Modbus Error: [Connection] ModbusTcpClient 127.0.0.1:49097: Connection unexpectedly closed 0.000 seconds into read of unbounded read bytes without response from device before it closed connection; reconnecting after 0.2s
+Connection to (127.0.0.1, 49097) failed: [Errno 111] Connection refused
+2026-12-11T07:20:26.401+00:00 Acquisition error: connection failed; reconnecting after 0.2s
+Repeating....
+2026-12-11T07:20:26.602+00:00 Acquisition error: connection failed; reconnecting after 0.2s
+2026-12-11T07:20:26.802+00:00 Connected
+2026-12-11T07:20:27.788+00:00 Monitor stopped

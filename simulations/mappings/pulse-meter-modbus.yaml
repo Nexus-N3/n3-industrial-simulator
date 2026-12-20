@@ -1,0 +1,21 @@
+schema_version: 2
+kind: modbus_mapping
+mappings:
+- measurement: pulse_count
+  table: input
+  address: 0
+  encoding: uint32
+  scale: 1.0
+  word_order: big
+- measurement: pulse_rate
+  table: input
+  address: 2
+  encoding: float32
+  scale: 1.0
+  word_order: big
+- measurement: consumption
+  table: input
+  address: 4
+  encoding: float32
+  scale: 1.0
+  word_order: big

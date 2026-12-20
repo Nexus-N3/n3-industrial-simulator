@@ -147,3 +147,17 @@ scalar overflow reports `BadOutOfRange`. Sampling and unrelated interfaces retai
 their normal behaviour. The legacy model-based Modbus compatibility projection is
 provided only for identity aliases; sampled-device installations use their explicit
 v2 device/interface mappings.
+
+## Explicit remote presentation (optional)
+
+An installation may add `remote_presentation`, mapping an equipment measurement
+name to a strict `{device: device_id, measurement: measurement_name}` pair. Targets
+cannot be controls. Each source must exist, match the target's declared dtype/unit,
+and have one unambiguous Modbus TCP mapping. Duplicate YAML keys are rejected.
+The resolved definition retains this map. Omission defaults to an empty map and
+preserves local behavior. It performs no computation or conversion and does not
+alter simulation sampling bindings or SVG/chart definitions.
+
+Remote acquisition requires a nonempty explicit map, one TCP interface and all
+devices attached. `chiller-network` provides a complete five-instrument example;
+see [its bindings and settings](distributed-chiller.md).

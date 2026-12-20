@@ -110,6 +110,11 @@ class ResolvedAttachment(Model):
 class ResolvedInterface(Interface):
     devices: list[ResolvedAttachment]
 
+class RemoteBinding(Model):
+    device: str
+    measurement: str
+
+
 class Installation(Document):
     kind: Literal['installation']
     id: str = Field(min_length=1)
@@ -119,6 +124,7 @@ class Installation(Document):
     devices: dict[str, DeviceInstance] = Field(min_length=1)
     interfaces: dict[str, InterfaceDefinition] = Field(min_length=1)
     presentation: str | None = None
+    remote_presentation: dict[str, RemoteBinding] = Field(default_factory=dict)
 
 class Presentation(Document, Visualisation):
     kind: Literal['presentation']
@@ -127,6 +133,7 @@ class ResolvedInstallation(Simulation):
     schema_version: Literal[2] = 2
     devices: dict[str, Device]
     interfaces: dict[str, ResolvedInterface]
+    remote_presentation: dict[str, RemoteBinding] = Field(default_factory=dict)
 
 
 def contained(path, root):
@@ -255,6 +262,22 @@ def resolve(path, root):
                 raise ValueError(f'{path}: interface {identity}, mapping {map_path}: {exc}') from exc
         interfaces[identity] = ResolvedInterface(**interface.model_dump(exclude={'devices'}), devices=attachments)
     validate_endpoints(interfaces, path)
+    for target, binding in manifest.remote_presentation.items():
+        try:
+            if target not in model.measurements:
+                raise ValueError('target must be an equipment measurement')
+            source = devices[binding.device].measurements[binding.measurement]
+            destination = model.measurements[target]
+            if (source.dtype, source.unit) != (destination.dtype, destination.unit):
+                raise ValueError('incompatible remote presentation type/units')
+            mappings = [m for interface in interfaces.values() if interface.type == 'modbus_tcp'
+                        for a in interface.devices if a.device == binding.device
+                        for m in a.mappings if m.measurement == binding.measurement]
+            if len(mappings) != 1:
+                raise ValueError('remote presentation requires one unambiguous TCP mapping')
+        except (KeyError, ValueError) as exc:
+            raise ValueError(f'{path}: remote presentation {target}, device {binding.device}, '
+                             f'measurement {binding.measurement}: {exc}') from exc
     visualisation = Visualisation()
     asset_origin = path
     if manifest.presentation:
@@ -274,7 +297,8 @@ def resolve(path, root):
                             enabled=interface.enabled, mappings=[m.model_copy(update={'measurement': devices[attachment.device].measurements[m.measurement].source}) for m in attachment.mappings])
     try:
         result = ResolvedInstallation(**model.model_dump(exclude={'visualisation', 'modbus'}),
-                  visualisation=visualisation, modbus=compat, devices=devices, interfaces=interfaces)
+                  visualisation=visualisation, modbus=compat, devices=devices, interfaces=interfaces,
+                  remote_presentation=manifest.remote_presentation)
     except (ValueError, ArithmeticError, TypeError) as exc:
         raise ValueError(f'{asset_origin}: {exc}') from exc
     return result, asset_origin

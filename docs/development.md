@@ -105,3 +105,23 @@ The lock files include asyncua's conditional `wait-for2==0.3.2` dependency for
 Python <3.12. Python 3.12/Linux remains the executed baseline; Python 3.11 execution
 was unavailable during the integrated corrections verification. The conditional
 pin completes the declared dependency set without upgrading any existing package.
+
+## Distributed chiller acquisition
+
+The optional process-wide remote source and `chiller-network` installation are
+specified in [distributed operation](distributed-chiller.md). Start/Stop in remote
+mode own acquisition only; controls, Pause/Reset and interface toggles return 409.
+Remote-incompatible catalogue entries are unavailable and selections are rejected
+without replacing the active runtime. Existing generations/transition ownership
+remain in force. `app.state.engine` is `None` in remote mode.
+
+`/api/state` adds `source` and `read_only` for both modes. Remote snapshots include
+`acquisition`, per-device attempts/successes/failures/times/response durations,
+`skipped`, per-reading quality and diagnostic `last_value`, and equipment
+`value_quality` with explicit source identity. Current missing/stale values are
+null. Remote `/health` is readiness: stopped/connecting/degraded/disconnected are
+503, acquisition with every device fresh is 200. Local health semantics remain.
+
+Focused tests use existing pytest/Chrome infrastructure; see the reference guide
+for commands and evidence capture. Run from repository root with installed project
+and locked development dependencies. All new network verification uses loopback.

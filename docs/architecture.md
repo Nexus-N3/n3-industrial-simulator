@@ -61,3 +61,24 @@ publication/subscription intervals and the browser's up-to-5-Hz refresh are dist
 Modbus returns latest values; UA subscriptions normally notify changes, and neither
 promises delivery of every generated sample. See [v2 configuration](configuration-v2.md),
 [OPC UA timing/quality](opcua.md), [RTU](serial.md) and [complete maps](interface-maps.md).
+
+## Alternative remote measurement source
+
+`MEASUREMENT_SOURCE=remote-modbus` selects a concrete `RemoteRuntime` in the same
+manager, fixed for the process lifetime. It owns no equipment engine or industrial
+server. One synchronous client worker acquires all configured unit IDs sequentially
+through real TCP using the packaged independent reader/decoder in `acquisition`.
+The original scripts retain compatible entry points. The owned I/O future is
+shielded and joined during Stop/shutdown, including supervisor cancellation;
+request timeout is 3 seconds and remote cleanup deadline 5 seconds. A retained
+next-device cursor prevents starvation across transport reconnects.
+
+V2 installations may declare `remote_presentation`, a strict equipment-measurement
+name to `{device, measurement}` dictionary, validated against actual TCP maps and
+declared units/types. The remote snapshot projects only those acquired readings,
+with inherited source/freshness metadata. Other equipment values are null. Local
+snapshots continue using the equipment model. No expressions, fallback simulation,
+remote control protocol, archive writer or Analytics dependency is introduced.
+
+See [the canonical instrument reference](distributed-chiller.md) for mode settings,
+readiness, diagnostics, sampling/polling differences and integration limitations.

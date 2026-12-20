@@ -1,0 +1,301 @@
+{
+  "elapsed": 4.161402986000212,
+  "running": true,
+  "revision": 100,
+  "values": {
+    "fault_code": null,
+    "pump_running": null,
+    "compressor_running": null,
+    "temperature_setpoint": null,
+    "supply_temperature": 11.595422744750977,
+    "return_temperature": 14.800132751464844,
+    "flow_rate": 17.968717575073242,
+    "inlet_pressure": null,
+    "outlet_pressure": 3.203282117843628,
+    "electrical_power": 9.209674835205078,
+    "compressor_speed": null,
+    "operating_hours": null
+  },
+  "controls": {},
+  "devices": {
+    "supply_probe": {
+      "unit_id": 11,
+      "successes": 20,
+      "failures": 1,
+      "last_attempt": "2026-12-20T18:37:55.828+00:00",
+      "last_success": "2026-12-20T18:37:55.828+00:00",
+      "response_ms": 0.07912699993539718,
+      "error": null,
+      "skipped": false,
+      "name": "Temperature probe",
+      "available": true,
+      "quality": "current",
+      "age": 0.1289519179999843,
+      "measurements": {
+        "temperature": {
+          "value": 11.595422744750977,
+          "last_value": 11.595422744750977,
+          "unit": "\u00b0C",
+          "dtype": "float",
+          "quality": "current",
+          "acquired_at": "2026-12-20T18:37:55.828+00:00",
+          "age": 0.1289519179999843,
+          "error": null,
+          "source": {
+            "device": "supply_probe",
+            "measurement": "temperature"
+          },
+          "acquisition": 20
+        }
+      }
+    },
+    "return_probe": {
+      "unit_id": 14,
+      "successes": 20,
+      "failures": 0,
+      "last_attempt": "2026-12-20T18:37:55.827+00:00",
+      "last_success": "2026-12-20T18:37:55.827+00:00",
+      "response_ms": 0.42425199990248075,
+      "error": null,
+      "skipped": false,
+      "name": "Temperature probe",
+      "available": true,
+      "quality": "current",
+      "age": 0.1293995249998261,
+      "measurements": {
+        "temperature": {
+          "value": 14.800132751464844,
+          "last_value": 14.800132751464844,
+          "unit": "\u00b0C",
+          "dtype": "float",
+          "quality": "current",
+          "acquired_at": "2026-12-20T18:37:55.827+00:00",
+          "age": 0.1293995249998261,
+          "error": null,
+          "source": {
+            "device": "return_probe",
+            "measurement": "temperature"
+          },
+          "acquisition": 20
+        }
+      }
+    },
+    "power_meter": {
+      "unit_id": 2,
+      "successes": 20,
+      "failures": 0,
+      "last_attempt": "2026-12-20T18:37:55.827+00:00",
+      "last_success": "2026-12-20T18:37:55.827+00:00",
+      "response_ms": 0.1560089999657066,
+      "error": null,
+      "skipped": false,
+      "name": "Electrical power meter",
+      "available": true,
+      "quality": "current",
+      "age": 0.12923815000021932,
+      "measurements": {
+        "power": {
+          "value": 9.209674835205078,
+          "last_value": 9.209674835205078,
+          "unit": "kW",
+          "dtype": "float",
+          "quality": "current",
+          "acquired_at": "2026-12-20T18:37:55.827+00:00",
+          "age": 0.12923815000021932,
+          "error": null,
+          "source": {
+            "device": "power_meter",
+            "measurement": "power"
+          },
+          "acquisition": 20
+        }
+      }
+    },
+    "pressure_probe": {
+      "unit_id": 12,
+      "successes": 20,
+      "failures": 0,
+      "last_attempt": "2026-12-20T18:37:55.827+00:00",
+      "last_success": "2026-12-20T18:37:55.827+00:00",
+      "response_ms": 0.10884399989663507,
+      "error": null,
+      "skipped": false,
+      "name": "Pressure sensor",
+      "available": true,
+      "quality": "current",
+      "age": 0.12912661800010028,
+      "measurements": {
+        "pressure": {
+          "value": 3.203282117843628,
+          "last_value": 3.203282117843628,
+          "unit": "bar",
+          "dtype": "float",
+          "quality": "current",
+          "acquired_at": "2026-12-20T18:37:55.827+00:00",
+          "age": 0.12912661800010028,
+          "error": null,
+          "source": {
+            "device": "pressure_probe",
+            "measurement": "pressure"
+          },
+          "acquisition": 20
+        }
+      }
+    },
+    "flow_probe": {
+      "unit_id": 13,
+      "successes": 20,
+      "failures": 0,
+      "last_attempt": "2026-12-20T18:37:55.828+00:00",
+      "last_success": "2026-12-20T18:37:55.828+00:00",
+      "response_ms": 0.09134900028584525,
+      "error": null,
+      "skipped": false,
+      "name": "Flow meter",
+      "available": true,
+      "quality": "current",
+      "age": 0.12903328799984592,
+      "measurements": {
+        "flow": {
+          "value": 17.968717575073242,
+          "last_value": 17.968717575073242,
+          "unit": "m\u00b3/h",
+          "dtype": "float",
+          "quality": "current",
+          "acquired_at": "2026-12-20T18:37:55.828+00:00",
+          "age": 0.12903328799984592,
+          "error": null,
+          "source": {
+            "device": "flow_probe",
+            "measurement": "flow"
+          },
+          "acquisition": 20
+        }
+      }
+    }
+  },
+  "value_quality": {
+    "fault_code": {
+      "quality": "unavailable"
+    },
+    "pump_running": {
+      "quality": "unavailable"
+    },
+    "compressor_running": {
+      "quality": "unavailable"
+    },
+    "temperature_setpoint": {
+      "quality": "unavailable"
+    },
+    "supply_temperature": {
+      "value": 11.595422744750977,
+      "last_value": 11.595422744750977,
+      "unit": "\u00b0C",
+      "dtype": "float",
+      "quality": "current",
+      "acquired_at": "2026-12-20T18:37:55.828+00:00",
+      "age": 0.1289519179999843,
+      "error": null,
+      "source": {
+        "device": "supply_probe",
+        "measurement": "temperature"
+      },
+      "acquisition": 20
+    },
+    "return_temperature": {
+      "value": 14.800132751464844,
+      "last_value": 14.800132751464844,
+      "unit": "\u00b0C",
+      "dtype": "float",
+      "quality": "current",
+      "acquired_at": "2026-12-20T18:37:55.827+00:00",
+      "age": 0.1293995249998261,
+      "error": null,
+      "source": {
+        "device": "return_probe",
+        "measurement": "temperature"
+      },
+      "acquisition": 20
+    },
+    "flow_rate": {
+      "value": 17.968717575073242,
+      "last_value": 17.968717575073242,
+      "unit": "m\u00b3/h",
+      "dtype": "float",
+      "quality": "current",
+      "acquired_at": "2026-12-20T18:37:55.828+00:00",
+      "age": 0.12903328799984592,
+      "error": null,
+      "source": {
+        "device": "flow_probe",
+        "measurement": "flow"
+      },
+      "acquisition": 20
+    },
+    "inlet_pressure": {
+      "quality": "unavailable"
+    },
+    "outlet_pressure": {
+      "value": 3.203282117843628,
+      "last_value": 3.203282117843628,
+      "unit": "bar",
+      "dtype": "float",
+      "quality": "current",
+      "acquired_at": "2026-12-20T18:37:55.827+00:00",
+      "age": 0.12912661800010028,
+      "error": null,
+      "source": {
+        "device": "pressure_probe",
+        "measurement": "pressure"
+      },
+      "acquisition": 20
+    },
+    "electrical_power": {
+      "value": 9.209674835205078,
+      "last_value": 9.209674835205078,
+      "unit": "kW",
+      "dtype": "float",
+      "quality": "current",
+      "acquired_at": "2026-12-20T18:37:55.827+00:00",
+      "age": 0.12923815000021932,
+      "error": null,
+      "source": {
+        "device": "power_meter",
+        "measurement": "power"
+      },
+      "acquisition": 20
+    },
+    "compressor_speed": {
+      "quality": "unavailable"
+    },
+    "operating_hours": {
+      "quality": "unavailable"
+    }
+  },
+  "acquisition": {
+    "host": "127.0.0.1",
+    "port": 47347,
+    "interval": 0.2,
+    "stale_after": 1,
+    "connected": true,
+    "status": "acquiring",
+    "error": null,
+    "successes": 100,
+    "failures": 1
+  },
+  "source": "remote-modbus",
+  "read_only": true,
+  "active_id": "chiller-network",
+  "name": "Chiller \u2014 independent instrument network",
+  "generation": 1,
+  "sequence": 11,
+  "lifecycle": "running",
+  "busy": false,
+  "requested_id": null,
+  "error": null,
+  "resources_uncertain": false,
+  "stale": false,
+  "modbus": null,
+  "interfaces": {},
+  "degraded": false
+}

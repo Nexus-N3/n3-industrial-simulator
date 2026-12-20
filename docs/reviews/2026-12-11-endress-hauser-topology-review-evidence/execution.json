@@ -1,0 +1,675 @@
+{
+  "executed_at": "2026-12-11T07:20:31.572125+00:00",
+  "ports": {
+    "rh33_tcp": 43641,
+    "hart_tcp": 52109,
+    "pulse_tcp": 49097,
+    "rtu_tcp": 39243,
+    "hart_mux_tcp": 54417,
+    "rsg45_tcp": 40633
+  },
+  "cli_reads": [
+    {
+      "interface": "rh33_tcp",
+      "device": "rh33_supply",
+      "stdout": "2026-12-11T07:20:18.089+00:00 · unit 1\nTemperature probe [temperature]: 79.9788 °C; raw=[17055, 62755] (input@0)\n"
+    },
+    {
+      "interface": "rh33_tcp",
+      "device": "rh33_return",
+      "stdout": "2026-12-11T07:20:18.078+00:00 · unit 2\nTemperature probe [temperature]: 59.9983 °C; raw=[17007, 65087] (input@0)\n"
+    },
+    {
+      "interface": "rh33_tcp",
+      "device": "rh33_water",
+      "stdout": "2026-12-11T07:20:18.082+00:00 · unit 3\nFlow meter [flow]: 12.001 m³/h; raw=[16704, 1052] (input@0)\n"
+    },
+    {
+      "interface": "rh33_tcp",
+      "device": "rh33_thermal",
+      "stdout": "2026-12-11T07:20:18.090+00:00 · unit 4\nPower [power]: 279 kW; raw=[17291, 32768] (input@0)\nEnergy [energy]: 1000 kWh; raw=[17530, 0] (input@2)\n"
+    },
+    {
+      "interface": "hart_tcp",
+      "device": "hart_gas_instrument",
+      "stdout": "2026-12-11T07:20:18.182+00:00 · unit 1\nFlow [flow]: 45.019 m³/h; raw=[16948, 4990] (input@0)\nConsumption [consumption]: 100 m³; raw=[17096, 0] (input@2)\n"
+    },
+    {
+      "interface": "hart_tcp",
+      "device": "hart_compressed_air",
+      "stdout": "2026-12-11T07:20:18.065+00:00 · unit 2\nFlow [flow]: 120.051 m³/h; raw=[17136, 6653] (input@0)\nConsumption [consumption]: 200 m³; raw=[17224, 0] (input@2)\n"
+    },
+    {
+      "interface": "hart_tcp",
+      "device": "hart_gas_flow_meter",
+      "stdout": "2026-12-11T07:20:18.075+00:00 · unit 3\nFlow [flow]: 60.0254 m³/h; raw=[17008, 6653] (input@0)\nConsumption [consumption]: 300 m³; raw=[17302, 0] (input@2)\n"
+    },
+    {
+      "interface": "hart_tcp",
+      "device": "hart_steam_flow_meter",
+      "stdout": "2026-12-11T07:20:18.073+00:00 · unit 4\nFlow [flow]: 85.036 m³/h; raw=[17066, 4713] (input@0)\nConsumption [consumption]: 400 m³; raw=[17352, 0] (input@2)\n"
+    },
+    {
+      "interface": "hart_tcp",
+      "device": "hart_water_flow_meter",
+      "stdout": "2026-12-11T07:20:18.112+00:00 · unit 5\nFlow [flow]: 18.0076 m³/h; raw=[16784, 3992] (input@0)\nConsumption [consumption]: 500 m³; raw=[17402, 0] (input@2)\n"
+    },
+    {
+      "interface": "pulse_tcp",
+      "device": "pulse_source",
+      "stdout": "2026-12-11T07:20:18.055+00:00 · unit 1\nPulse count [pulse_count]: 10000 pulses; raw=[0, 10000] (input@0)\nPulse rate [pulse_rate]: 10.0042 Hz; raw=[16672, 4436] (input@2)\nConsumption [consumption]: 10 m³; raw=[16672, 0] (input@4)\n"
+    },
+    {
+      "interface": "rtu_tcp",
+      "device": "rtu_instrument_1",
+      "stdout": "2026-12-11T07:20:18.096+00:00 · unit 11\nTemperature probe [temperature]: 25.0361 °C; raw=[16840, 18946] (input@0)\n"
+    },
+    {
+      "interface": "rtu_tcp",
+      "device": "rtu_instrument_2",
+      "stdout": "2026-12-11T07:20:18.123+00:00 · unit 12\nPressure sensor [pressure]: 4.50475 bar; raw=[16528, 9970] (input@0)\n"
+    },
+    {
+      "interface": "rtu_tcp",
+      "device": "rtu_instrument_3",
+      "stdout": "2026-12-11T07:20:18.070+00:00 · unit 13\nFlow meter [flow]: 8.01282 m³/h; raw=[16640, 13442] (input@0)\n"
+    },
+    {
+      "interface": "hart_mux_tcp",
+      "device": "mux_instrument_1",
+      "stdout": "2026-12-11T07:20:18.098+00:00 · unit 21\nTemperature probe [temperature]: 35.0114 °C; raw=[16908, 2983] (input@0)\n"
+    },
+    {
+      "interface": "hart_mux_tcp",
+      "device": "mux_instrument_2",
+      "stdout": "2026-12-11T07:20:18.089+00:00 · unit 22\nPressure sensor [pressure]: 6.00366 bar; raw=[16576, 7675] (input@0)\n"
+    },
+    {
+      "interface": "hart_mux_tcp",
+      "device": "mux_instrument_3",
+      "stdout": "2026-12-11T07:20:18.059+00:00 · unit 23\nFlow meter [flow]: 14.9986 m³/h; raw=[16751, 64114] (input@0)\n"
+    },
+    {
+      "interface": "rsg45_tcp",
+      "device": "rsg45_gas_instrument",
+      "stdout": "2026-12-11T07:20:18.124+00:00 · unit 1\nFlow [flow]: 45.019 m³/h; raw=[16948, 4990] (input@0)\nConsumption [consumption]: 100 m³; raw=[17096, 0] (input@2)\n"
+    },
+    {
+      "interface": "rsg45_tcp",
+      "device": "rsg45_compressed_air",
+      "stdout": "2026-12-11T07:20:18.250+00:00 · unit 2\nFlow [flow]: 120.077 m³/h; raw=[17136, 10059] (input@0)\nConsumption [consumption]: 200 m³; raw=[17224, 0] (input@2)\n"
+    },
+    {
+      "interface": "rsg45_tcp",
+      "device": "rsg45_gas_flow_meter",
+      "stdout": "2026-12-11T07:20:18.101+00:00 · unit 3\nFlow [flow]: 60.0254 m³/h; raw=[17008, 6653] (input@0)\nConsumption [consumption]: 300 m³; raw=[17302, 0] (input@2)\n"
+    },
+    {
+      "interface": "rsg45_tcp",
+      "device": "rsg45_steam_flow_meter",
+      "stdout": "2026-12-11T07:20:18.167+00:00 · unit 4\nFlow [flow]: 85.036 m³/h; raw=[17066, 4713] (input@0)\nConsumption [consumption]: 400 m³; raw=[17352, 0] (input@2)\n"
+    },
+    {
+      "interface": "rsg45_tcp",
+      "device": "rsg45_water_flow_meter",
+      "stdout": "2026-12-11T07:20:18.089+00:00 · unit 5\nFlow [flow]: 18.0076 m³/h; raw=[16784, 3992] (input@0)\nConsumption [consumption]: 500 m³; raw=[17402, 0] (input@2)\n"
+    }
+  ],
+  "frozen_raw_reads": [
+    {
+      "interface": "rh33_tcp",
+      "device": "rh33_supply",
+      "unit": 1,
+      "measurement": "temperature",
+      "address": 0,
+      "encoding": "float32",
+      "raw": [
+        17056,
+        7325
+      ],
+      "value": 80.0558853149414
+    },
+    {
+      "interface": "rh33_tcp",
+      "device": "rh33_return",
+      "unit": 2,
+      "measurement": "temperature",
+      "address": 0,
+      "encoding": "float32",
+      "raw": [
+        17008,
+        13530
+      ],
+      "value": 60.051612854003906
+    },
+    {
+      "interface": "rh33_tcp",
+      "device": "rh33_water",
+      "unit": 3,
+      "measurement": "flow",
+      "address": 0,
+      "encoding": "float32",
+      "raw": [
+        16704,
+        14325
+      ],
+      "value": 12.01366138458252
+    },
+    {
+      "interface": "rh33_tcp",
+      "device": "rh33_thermal",
+      "unit": 4,
+      "measurement": "power",
+      "address": 0,
+      "encoding": "float32",
+      "raw": [
+        17291,
+        37628
+      ],
+      "value": 279.1483154296875
+    },
+    {
+      "interface": "rh33_tcp",
+      "device": "rh33_thermal",
+      "unit": 4,
+      "measurement": "energy",
+      "address": 2,
+      "encoding": "float32",
+      "raw": [
+        17530,
+        0
+      ],
+      "value": 1000.0
+    },
+    {
+      "interface": "hart_tcp",
+      "device": "hart_gas_instrument",
+      "unit": 1,
+      "measurement": "flow",
+      "address": 0,
+      "encoding": "float32",
+      "raw": [
+        16948,
+        7544
+      ],
+      "value": 45.028778076171875
+    },
+    {
+      "interface": "hart_tcp",
+      "device": "hart_gas_instrument",
+      "unit": 1,
+      "measurement": "consumption",
+      "address": 2,
+      "encoding": "float32",
+      "raw": [
+        17096,
+        0
+      ],
+      "value": 100.0
+    },
+    {
+      "interface": "hart_tcp",
+      "device": "hart_compressed_air",
+      "unit": 2,
+      "measurement": "flow",
+      "address": 0,
+      "encoding": "float32",
+      "raw": [
+        17136,
+        10059
+      ],
+      "value": 120.07674407958984
+    },
+    {
+      "interface": "hart_tcp",
+      "device": "hart_compressed_air",
+      "unit": 2,
+      "measurement": "consumption",
+      "address": 2,
+      "encoding": "float32",
+      "raw": [
+        17224,
+        0
+      ],
+      "value": 200.0
+    },
+    {
+      "interface": "hart_tcp",
+      "device": "hart_gas_flow_meter",
+      "unit": 3,
+      "measurement": "flow",
+      "address": 0,
+      "encoding": "float32",
+      "raw": [
+        17008,
+        10059
+      ],
+      "value": 60.03837203979492
+    },
+    {
+      "interface": "hart_tcp",
+      "device": "hart_gas_flow_meter",
+      "unit": 3,
+      "measurement": "consumption",
+      "address": 2,
+      "encoding": "float32",
+      "raw": [
+        17302,
+        0
+      ],
+      "value": 300.0
+    },
+    {
+      "interface": "hart_tcp",
+      "device": "hart_steam_flow_meter",
+      "unit": 4,
+      "measurement": "flow",
+      "address": 0,
+      "encoding": "float32",
+      "raw": [
+        17066,
+        7125
+      ],
+      "value": 85.05435943603516
+    },
+    {
+      "interface": "hart_tcp",
+      "device": "hart_steam_flow_meter",
+      "unit": 4,
+      "measurement": "consumption",
+      "address": 2,
+      "encoding": "float32",
+      "raw": [
+        17352,
+        0
+      ],
+      "value": 400.0
+    },
+    {
+      "interface": "hart_tcp",
+      "device": "hart_water_flow_meter",
+      "unit": 5,
+      "measurement": "flow",
+      "address": 0,
+      "encoding": "float32",
+      "raw": [
+        16784,
+        6035
+      ],
+      "value": 18.011510848999023
+    },
+    {
+      "interface": "hart_tcp",
+      "device": "hart_water_flow_meter",
+      "unit": 5,
+      "measurement": "consumption",
+      "address": 2,
+      "encoding": "float32",
+      "raw": [
+        17402,
+        0
+      ],
+      "value": 500.0
+    },
+    {
+      "interface": "pulse_tcp",
+      "device": "pulse_source",
+      "unit": 1,
+      "measurement": "pulse_count",
+      "address": 0,
+      "encoding": "uint32",
+      "raw": [
+        0,
+        10000
+      ],
+      "value": 10000
+    },
+    {
+      "interface": "pulse_tcp",
+      "device": "pulse_source",
+      "unit": 1,
+      "measurement": "pulse_rate",
+      "address": 2,
+      "encoding": "float32",
+      "raw": [
+        16672,
+        6706
+      ],
+      "value": 10.00639533996582
+    },
+    {
+      "interface": "pulse_tcp",
+      "device": "pulse_source",
+      "unit": 1,
+      "measurement": "consumption",
+      "address": 4,
+      "encoding": "float32",
+      "raw": [
+        16672,
+        0
+      ],
+      "value": 10.0
+    },
+    {
+      "interface": "rtu_tcp",
+      "device": "rtu_instrument_1",
+      "unit": 11,
+      "measurement": "temperature",
+      "address": 0,
+      "encoding": "float32",
+      "raw": [
+        16840,
+        18946
+      ],
+      "value": 25.036136627197266
+    },
+    {
+      "interface": "rtu_tcp",
+      "device": "rtu_instrument_2",
+      "unit": 12,
+      "measurement": "pressure",
+      "address": 0,
+      "encoding": "float32",
+      "raw": [
+        16528,
+        9970
+      ],
+      "value": 4.504754066467285
+    },
+    {
+      "interface": "rtu_tcp",
+      "device": "rtu_instrument_3",
+      "unit": 13,
+      "measurement": "flow",
+      "address": 0,
+      "encoding": "float32",
+      "raw": [
+        16640,
+        9772
+      ],
+      "value": 8.009319305419922
+    },
+    {
+      "interface": "hart_mux_tcp",
+      "device": "mux_instrument_1",
+      "unit": 21,
+      "measurement": "temperature",
+      "address": 0,
+      "encoding": "float32",
+      "raw": [
+        16908,
+        2983
+      ],
+      "value": 35.01137924194336
+    },
+    {
+      "interface": "hart_mux_tcp",
+      "device": "mux_instrument_2",
+      "unit": 22,
+      "measurement": "pressure",
+      "address": 0,
+      "encoding": "float32",
+      "raw": [
+        16576,
+        7675
+      ],
+      "value": 6.003659725189209
+    },
+    {
+      "interface": "hart_mux_tcp",
+      "device": "mux_instrument_3",
+      "unit": 23,
+      "measurement": "flow",
+      "address": 0,
+      "encoding": "float32",
+      "raw": [
+        16752,
+        3893
+      ],
+      "value": 15.00371265411377
+    },
+    {
+      "interface": "rsg45_tcp",
+      "device": "rsg45_gas_instrument",
+      "unit": 1,
+      "measurement": "flow",
+      "address": 0,
+      "encoding": "float32",
+      "raw": [
+        16948,
+        7544
+      ],
+      "value": 45.028778076171875
+    },
+    {
+      "interface": "rsg45_tcp",
+      "device": "rsg45_gas_instrument",
+      "unit": 1,
+      "measurement": "consumption",
+      "address": 2,
+      "encoding": "float32",
+      "raw": [
+        17096,
+        0
+      ],
+      "value": 100.0
+    },
+    {
+      "interface": "rsg45_tcp",
+      "device": "rsg45_compressed_air",
+      "unit": 2,
+      "measurement": "flow",
+      "address": 0,
+      "encoding": "float32",
+      "raw": [
+        17136,
+        10059
+      ],
+      "value": 120.07674407958984
+    },
+    {
+      "interface": "rsg45_tcp",
+      "device": "rsg45_compressed_air",
+      "unit": 2,
+      "measurement": "consumption",
+      "address": 2,
+      "encoding": "float32",
+      "raw": [
+        17224,
+        0
+      ],
+      "value": 200.0
+    },
+    {
+      "interface": "rsg45_tcp",
+      "device": "rsg45_gas_flow_meter",
+      "unit": 3,
+      "measurement": "flow",
+      "address": 0,
+      "encoding": "float32",
+      "raw": [
+        17008,
+        10059
+      ],
+      "value": 60.03837203979492
+    },
+    {
+      "interface": "rsg45_tcp",
+      "device": "rsg45_gas_flow_meter",
+      "unit": 3,
+      "measurement": "consumption",
+      "address": 2,
+      "encoding": "float32",
+      "raw": [
+        17302,
+        0
+      ],
+      "value": 300.0
+    },
+    {
+      "interface": "rsg45_tcp",
+      "device": "rsg45_steam_flow_meter",
+      "unit": 4,
+      "measurement": "flow",
+      "address": 0,
+      "encoding": "float32",
+      "raw": [
+        17066,
+        7125
+      ],
+      "value": 85.05435943603516
+    },
+    {
+      "interface": "rsg45_tcp",
+      "device": "rsg45_steam_flow_meter",
+      "unit": 4,
+      "measurement": "consumption",
+      "address": 2,
+      "encoding": "float32",
+      "raw": [
+        17352,
+        0
+      ],
+      "value": 400.0
+    },
+    {
+      "interface": "rsg45_tcp",
+      "device": "rsg45_water_flow_meter",
+      "unit": 5,
+      "measurement": "flow",
+      "address": 0,
+      "encoding": "float32",
+      "raw": [
+        16784,
+        6035
+      ],
+      "value": 18.011510848999023
+    },
+    {
+      "interface": "rsg45_tcp",
+      "device": "rsg45_water_flow_meter",
+      "unit": 5,
+      "measurement": "consumption",
+      "address": 2,
+      "encoding": "float32",
+      "raw": [
+        17402,
+        0
+      ],
+      "value": 500.0
+    }
+  ],
+  "cumulative_deltas": [
+    {
+      "device": "rh33_thermal",
+      "measurement": "energy",
+      "before": 1000.0,
+      "after": 1000.156005859375
+    },
+    {
+      "device": "hart_gas_instrument",
+      "measurement": "consumption",
+      "before": 100.0,
+      "after": 100.02516174316406
+    },
+    {
+      "device": "hart_compressed_air",
+      "measurement": "consumption",
+      "before": 200.0,
+      "after": 200.06710815429688
+    },
+    {
+      "device": "hart_gas_flow_meter",
+      "measurement": "consumption",
+      "before": 300.0,
+      "after": 300.0335388183594
+    },
+    {
+      "device": "hart_steam_flow_meter",
+      "measurement": "consumption",
+      "before": 400.0,
+      "after": 400.04754638671875
+    },
+    {
+      "device": "hart_water_flow_meter",
+      "measurement": "consumption",
+      "before": 500.0,
+      "after": 500.01007080078125
+    },
+    {
+      "device": "pulse_source",
+      "measurement": "pulse_count",
+      "before": 10000,
+      "after": 10020
+    },
+    {
+      "device": "pulse_source",
+      "measurement": "consumption",
+      "before": 10.0,
+      "after": 10.02013111114502
+    },
+    {
+      "device": "rsg45_gas_instrument",
+      "measurement": "consumption",
+      "before": 100.0,
+      "after": 100.02516174316406
+    },
+    {
+      "device": "rsg45_compressed_air",
+      "measurement": "consumption",
+      "before": 200.0,
+      "after": 200.06710815429688
+    },
+    {
+      "device": "rsg45_gas_flow_meter",
+      "measurement": "consumption",
+      "before": 300.0,
+      "after": 300.0335388183594
+    },
+    {
+      "device": "rsg45_steam_flow_meter",
+      "measurement": "consumption",
+      "before": 400.0,
+      "after": 400.04754638671875
+    },
+    {
+      "device": "rsg45_water_flow_meter",
+      "measurement": "consumption",
+      "before": 500.0,
+      "after": 500.01007080078125
+    }
+  ],
+  "browser_metrics": [
+    {
+      "viewport": 1360,
+      "svgWidth": 1223,
+      "svgHeight": 691.859375,
+      "maxHeight": "none",
+      "pageScrollWidth": 1345
+    },
+    {
+      "viewport": 1920,
+      "svgWidth": 1278,
+      "svgHeight": 722.96875,
+      "maxHeight": "none",
+      "pageScrollWidth": 1905
+    }
+  ],
+  "checks": [
+    "Independent execution 2026-12-11T07:20:17.624346+00:00",
+    "Isolated temporary configuration; no connections to default/user-operated ports.",
+    "Ports: {\"rh33_tcp\": 43641, \"hart_tcp\": 52109, \"pulse_tcp\": 49097, \"rtu_tcp\": 39243, \"hart_mux_tcp\": 54417, \"rsg45_tcp\": 40633}",
+    "PASS: 21 separate read_modbus.py processes concurrently read all 34 measurements from six endpoints.",
+    "PASS: all 34 raw word pairs match independent struct packing of frozen authoritative instrument readings; repeated polls while paused do not advance values.",
+    "PASS: 2.2 seconds with no external polling advanced all 13 cumulative measurements and instantaneous readings.",
+    "PASS: disable rh33_tcp: port refuses, other five endpoints read successfully, its instrument revisions advance, re-enable restores all attached units.",
+    "PASS: disable hart_tcp: port refuses, other five endpoints read successfully, its instrument revisions advance, re-enable restores all attached units.",
+    "PASS: disable pulse_tcp: port refuses, other five endpoints read successfully, its instrument revisions advance, re-enable restores all attached units.",
+    "PASS: disable rtu_tcp: port refuses, other five endpoints read successfully, its instrument revisions advance, re-enable restores all attached units.",
+    "PASS: disable hart_mux_tcp: port refuses, other five endpoints read successfully, its instrument revisions advance, re-enable restores all attached units.",
+    "PASS: disable rsg45_tcp: port refuses, other five endpoints read successfully, its instrument revisions advance, re-enable restores all attached units.",
+    "PASS: unchanged persistent monitor emitted acquisition errors while disabled and Connected again after enable.",
+    "PASS: real Chrome selection, 21 device/6 interface cards, 34 register rows, live source and sampled display, independent toggles, pause/stop/start/reset, switching and height-override isolation.",
+    "Browser geometry: [{\"viewport\": 1360, \"svgWidth\": 1223, \"svgHeight\": 691.859375, \"maxHeight\": \"none\", \"pageScrollWidth\": 1345}, {\"viewport\": 1920, \"svgWidth\": 1278, \"svgHeight\": 722.96875, \"maxHeight\": \"none\", \"pageScrollWidth\": 1905}]"
+  ]
+}

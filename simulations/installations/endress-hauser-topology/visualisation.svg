@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1750 990" style="max-height:none" role="img" aria-labelledby="title desc">
+<title id="title">Endress+Hauser instrumentation topology</title><desc id="desc">Six independent Modbus TCP endpoints connected to a switched Ethernet network. PLC, edge and data output are context only.</desc>
+<style>text{font-family:system-ui,sans-serif;fill:#dce7f3;font-size:15px}.small{font-size:13px;fill:#aebfd2}.heading{font-size:18px;font-weight:600}.field{fill:#16372f;stroke:#4aa88b}.gateway{fill:#1a304b;stroke:#5a9bd5}.context{fill:#302b41;stroke:#a18abe}.wire{fill:none;stroke:#6bb7ed;stroke-width:2}.fieldwire{stroke:#65b99c;stroke-width:2}</style>
+<rect width="1750" height="990" rx="12" fill="#101b2c"/>
+<text x="24" y="32" class="heading">Endress+Hauser • Industrial instrumentation network</text>
+<text x="24" y="57" class="small">Illustrative measurements and register maps • Field protocols are conceptual • Live values below; endpoint status in dashboard</text>
+<rect class="field" x="24" y="90" width="350" height="105" rx="8"/>
+<text x="38" y="117">Supply temperature • Return temperature</text>
+<text x="38" y="140">Water flow • Thermal power • Energy</text>
+<path class="fieldwire" d="M374 142 H520"/>
+<text class="small" x="382" y="132">Heat measurement</text>
+<rect class="gateway" x="520" y="90" width="345" height="105" rx="8"/>
+<text x="534" y="113">Endress+Hauser RH33 Heat Calculator</text>
+<text class="small" x="534" y="162">rh33_tcp</text>
+<text id="live-0" x="534" y="184">Live measurement</text>
+<path class="wire" d="M865 142 H890 V320 H1000"/>
+<text class="small" x="750" y="184">Modbus TCP</text>
+<rect class="field" x="24" y="230" width="350" height="105" rx="8"/>
+<text x="38" y="253">Gas instrument</text>
+<text x="38" y="275">Compressed air instrument</text>
+<text x="38" y="297">Gas flow meter • Steam flow meter</text>
+<text x="38" y="319">Water flow meter</text>
+<path class="fieldwire" d="M374 282 H520"/>
+<text class="small" x="382" y="272">HART</text>
+<rect class="gateway" x="520" y="230" width="345" height="105" rx="8"/>
+<text x="534" y="253">HART-TCP Gateway</text>
+<text class="small" x="534" y="302">hart_tcp</text>
+<text id="live-1" x="534" y="324">Live measurement</text>
+<path class="wire" d="M865 282 H905 V347 H1000"/>
+<text class="small" x="750" y="324">Modbus TCP</text>
+<rect class="field" x="24" y="370" width="350" height="105" rx="8"/>
+<text x="38" y="397">Generic pulse source</text>
+<text x="38" y="420">Pulse count • Rate • Consumption</text>
+<path class="fieldwire" d="M374 422 H520"/>
+<text class="small" x="382" y="412">Pulses</text>
+<rect class="gateway" x="520" y="370" width="345" height="105" rx="8"/>
+<text x="534" y="393">Pulse-TCP Gateway</text>
+<text class="small" x="534" y="442">pulse_tcp</text>
+<text id="live-2" x="534" y="464">Live measurement</text>
+<path class="wire" d="M865 422 H920 V374 H1000"/>
+<text class="small" x="750" y="464">Modbus TCP</text>
+<rect class="field" x="24" y="510" width="350" height="105" rx="8"/>
+<text x="38" y="537">Generic RTU instrument 1 • Temperature</text>
+<text x="38" y="560">Generic RTU instrument 2 • Pressure</text>
+<text x="38" y="583">Generic RTU instrument 3 • Flow</text>
+<path class="fieldwire" d="M374 562 H520"/>
+<text class="small" x="382" y="552">Modbus RTU</text>
+<rect class="gateway" x="520" y="510" width="345" height="105" rx="8"/>
+<text x="534" y="533">RTU-TCP Gateway</text>
+<text class="small" x="534" y="582">rtu_tcp</text>
+<text id="live-3" x="534" y="604">Live measurement</text>
+<path class="wire" d="M865 562 H935 V401 H1000"/>
+<text class="small" x="750" y="604">Modbus TCP</text>
+<rect class="field" x="24" y="650" width="350" height="105" rx="8"/>
+<text x="38" y="677">Generic HART instrument 1 • Temperature</text>
+<text x="38" y="700">Generic HART instrument 2 • Pressure</text>
+<text x="38" y="723">Generic HART instrument 3 • Flow</text>
+<path class="fieldwire" d="M374 702 H520"/>
+<text class="small" x="382" y="692">HART</text>
+<rect class="gateway" x="520" y="650" width="345" height="105" rx="8"/>
+<text x="534" y="673">HART-Modbus TCP Gateway c/w MUX</text>
+<text class="small" x="534" y="722">hart_mux_tcp</text>
+<text id="live-4" x="534" y="744">Live measurement</text>
+<path class="wire" d="M865 702 H950 V428 H1000"/>
+<text class="small" x="750" y="744">Modbus TCP</text>
+<rect class="field" x="24" y="790" width="350" height="105" rx="8"/>
+<text x="38" y="813">Gas instrument</text>
+<text x="38" y="835">Compressed air instrument</text>
+<text x="38" y="857">Gas flow meter • Steam flow meter</text>
+<text x="38" y="879">Water flow meter</text>
+<path class="fieldwire" d="M374 842 H520"/>
+<text class="small" x="382" y="832">HART</text>
+<rect class="gateway" x="520" y="790" width="345" height="105" rx="8"/>
+<text x="534" y="813">Endress+Hauser RSG45</text>
+<text x="534" y="833">Flow Computer &amp; Gateway</text>
+<text class="small" x="534" y="862">rsg45_tcp</text>
+<text id="live-5" x="534" y="884">Live measurement</text>
+<path class="wire" d="M865 842 H965 V455 H1000"/>
+<text class="small" x="750" y="884">Modbus TCP</text>
+<rect class="gateway" x="1000" y="290" width="155" height="210" rx="8"/>
+<text x="1012" y="323">Industrial</text><text x="1012" y="347">Ethernet Switch</text><text class="small" x="1012" y="480">Context only</text>
+<path class="wire" d="M1078 290 V204 H1175"/><text class="small" x="1087" y="239">Modbus TCP</text>
+<rect class="context" x="1175" y="155" width="250" height="110" rx="8"/><text x="1187" y="180">BMS/PLC/SCADA</text><text x="1187" y="204">Allen-Bradley</text><text x="1187" y="226">CompactLogix L2</text><text class="small" x="1187" y="250">Context only • No PLC interface</text>
+<path class="wire" d="M1155 397 H1220"/><text class="small" x="1163" y="366">Modbus</text><text class="small" x="1163" y="384">TCP</text><rect class="context" x="1220" y="343" width="205" height="100" rx="8"/><text x="1234" y="378">Edge Device</text><text class="small" x="1234" y="402">External client / Nexus N3</text><text class="small" x="1234" y="425">Context only</text>
+<path class="wire" d="M1425 397 H1480"/><text class="small" x="1433" y="383">JSON</text>
+<rect class="context" x="1480" y="343" width="245" height="155" rx="8"/>
+<text x="1494" y="372">Data Out</text><text x="1494" y="399">Energy Management &amp;</text><text x="1494" y="422">Pro-active Maintenance</text><text x="1494" y="445">Platforms</text><text class="small" x="1494" y="480">Context only • No publishing</text>
+<text class="small" x="24" y="966">Green: field instrumentation • Blue: acquisition endpoints / network • Purple: external context • No manufacturer logos</text></svg>

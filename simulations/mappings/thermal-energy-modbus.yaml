@@ -1,0 +1,15 @@
+schema_version: 2
+kind: modbus_mapping
+mappings:
+- measurement: power
+  table: input
+  address: 0
+  encoding: float32
+  scale: 1.0
+  word_order: big
+- measurement: energy
+  table: input
+  address: 2
+  encoding: float32
+  scale: 1.0
+  word_order: big

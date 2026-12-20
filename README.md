@@ -25,7 +25,7 @@ python scripts/read_modbus.py --host 127.0.0.1 --port 5020 --unit 1
 
 ## Select and manage simulations
 
-The web selector lists the existing chiller and generic test bench. Choose a
+The web selector lists the chiller installations, Endress+Hauser topology and generic test bench. Choose a
 simulation and click **Load simulation** to switch without restarting the web
 application. Only one simulation is active. Its measurements, controls, schematic,
 charts and register map replace the previous presentation. Equipment start/stop
@@ -56,7 +56,7 @@ See [lifecycle and API details](docs/development.md).
 ## Composed installations and industrial interfaces
 
 The default is **Chiller — PLC / Modbus TCP** (`chiller-modbus`). The catalogue also
-provides `chiller-opcua`, `chiller-hybrid`, `test-bench`, and the retained
+provides `chiller-opcua`, `chiller-hybrid`, `chiller-network`, `endress-hauser-topology`, `test-bench`, and the retained
 `water-chiller-01` v1 compatibility fixture. All chiller installations share one
 equipment model and the existing schematic. Primary ports are web **8000**, PLC
 Modbus TCP **5020**, independent power-meter TCP **5021**, and OPC UA **4840**.
@@ -75,6 +75,30 @@ sampling. Unversioned configurations and the legacy chiller map remain supported
 Local network binds default to loopback; Docker explicitly overrides bind addresses
 only with `INTERFACE_BIND_HOST=0.0.0.0` and publishes host ports on loopback.
 Ambiguous global Modbus port/unit overrides are rejected for multi-interface installs.
+
+## Distributed independent-instrument chiller
+
+`chiller-network` is the canonical five-instrument industrial reference: supply
+temperature (unit 11), return temperature (14), power (2), outlet pressure (12)
+and flow (13) share one `gateway_tcp` listener on port **5020**, without a PLC.
+It reuses the chiller model, independent sampling and existing dashboard assets.
+
+Run the host using `SIMULATION_PATH=simulations/installations/chiller-network/simulation.yaml industrial-simulator`.
+In a second terminal run the receiver on a different web port:
+
+```bash
+MEASUREMENT_SOURCE=remote-modbus \
+SIMULATION_PATH=simulations/installations/chiller-network/simulation.yaml \
+REMOTE_MODBUS_HOST=127.0.0.1 REMOTE_MODBUS_PORT=5020 \
+REMOTE_POLL_INTERVAL=0.2 WEB_PORT=8001 industrial-simulator
+```
+
+Open <http://127.0.0.1:8001>. Remote mode acquires actual Modbus measurements,
+starts no local engine/listener and is read-only. Missing/stale values stay
+unavailable; connection recovery is automatic. Equipment states unexposed by the
+five instruments are unknown. See [operation, configuration, local verification
+and Analytics correspondence](docs/distributed-chiller.md) and the separate
+[human-led Pi deployment guide](docs/deployment/chiller-network-raspberry-pi.md).
 
 ## External Modbus client utilities
 
@@ -181,7 +205,15 @@ Compose publishes web, both TCP listeners and OPC UA on loopback and mounts `./s
 - [Supplied interface maps](docs/interface-maps.md)
 - [OPC UA](docs/opcua.md)
 - [RTU and virtual serial](docs/serial.md)
+- [Distributed chiller engineering report](docs/reviews/2026-12-20-distributed-chiller-implementation-report.md)
+- [Distributed chiller independent acceptance](docs/reviews/2026-12-20-distributed-chiller-final-acceptance.md)
 - [Consolidated implementation report](docs/reviews/2026-12-08-multi-simulation-protocol-expansion-implementation-report.md)
 - [Stage 1 implementation report](docs/reviews/2026-12-08-stage-01-simulation-selection-implementation-report.md)
 
 The backend auto-starts the selected startup simulation and continues without a browser. Pause freezes simulated time and all scheduled measurements; equipment controls remain available. Reset restores initial controls, measurements, elapsed time and random seed, and resumes execution. The Modbus interface can be disabled independently for connection recovery tests.
+
+## Endress+Hauser instrumentation topology
+
+The selectable `endress-hauser-topology` installation exposes six independent Modbus TCP
+endpoints on loopback ports 5030–5035, with 34 measurements and no active PLC.
+See [topology, complete maps and acquisition instructions](docs/endress-hauser.md).

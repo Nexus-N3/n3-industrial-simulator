@@ -4,3 +4,6 @@ select{font:inherit;border:1px solid #3a526f;border-radius:6px;padding:9px 14px;
 body[data-stale=true] #schematic *{animation-play-state:paused!important}
 
 [hidden]{display:none!important}.device-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.device-card{margin:0 0 18px}.device-reading{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:1px solid #28394f;padding:10px 0}.device-reading span{flex:1;color:#91a5bc;font-size:12px}.device-reading strong{font-size:18px;font-weight:500}.device-reading small{margin-left:0}.interface-error{color:#ff8790}.interface-card h3{font-size:14px;color:#91a5bc;margin-top:22px}
+
+#schematic .unavailable { opacity: .45; stroke-dasharray: 4 3; }
+.device-reading small { overflow-wrap: anywhere; }

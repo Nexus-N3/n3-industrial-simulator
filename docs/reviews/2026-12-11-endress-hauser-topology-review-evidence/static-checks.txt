@@ -1,0 +1,7 @@
+PASS: all 34 documentation rows exactly match interface/device/unit/measurement/address/encoding/engineering unit/initial/sample interval.
+PASS: six endpoints, 21 instruments, 34 distinct source bindings, 34 input mappings; no source sharing, missing maps, aliases, overlaps or active context nodes.
+LOCK AUDIT: 38 active development-lock requirements; mismatches=[('setuptools', '==80.9.0', 'MISSING')]
+PASS: 204000 representative encodings over 600 simulated seconds; all 13 cumulative samples non-decreasing; 34 separate deadlines/RNG streams.
+PASS: identical representative signals have isolated mutable state; reset and repeated fixed-step trajectory reproduce values/times/revisions exactly.
+Sources by behaviour: {'periodic': 21, 'counter': 13}
+PASS: original image search found no PNG/JPEG/PDF/WebP reference asset; image fidelity cannot be verified.
